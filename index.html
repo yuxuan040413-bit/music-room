@@ -1,0 +1,871 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的音乐手记</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- 个人头像和歌单名称 -->
+        <header class="header">
+            <div class="avatar">♫</div>
+            <div class="profile">
+               <h1 id="homeMusicTitle">寻钰的音乐手记 ♡</h1>
+                <p>记录每一首歌与每一份陪伴</p>
+            </div>
+            <button class="settings">⚙</button>
+        </header>
+
+        <!-- 数据统计 -->
+        <section class="stats">
+            <div class="stat blue">
+                <strong id="songCount">0</strong>
+                <span>歌曲</span>
+            </div>
+
+            <div class="stat pink">
+                <strong id="requestCount">0</strong>
+                <span>点歌</span>
+            </div>
+
+            <div class="stat blue">
+                <strong id="learnCount">0</strong>
+                <span>待学</span>
+            </div>
+
+            <div class="stat pink">
+                <strong id="fanCount">0</strong>
+                <span>粉丝</span>
+            </div>
+        </section>
+
+        <!-- 搜索栏 -->
+        <input
+            class="search"
+            id="searchInput"
+            type="search"
+            placeholder="搜索歌名、歌手..."
+        >
+
+        <!-- 歌曲分类 -->
+        <div class="section-title">
+            <h2>歌曲分类</h2>
+            <select id="categoryMode">
+                <option value="style">按曲风</option>
+                <option value="artist">按歌手</option>
+            </select>
+        </div>
+
+        <section class="categories" id="categories">
+            <button>♫ 全部</button>
+            <button>♡ 抒情</button>
+            <button>🍬 甜歌</button>
+            <button>🌸 古风</button>
+            <button>🎧 R&B</button>
+            <button>☾ 氛围</button>
+            <button>🎸 摇滚</button>
+            <button>📻 怀旧</button>
+        </section>
+
+        <!-- 功能入口 -->
+        <h2>音乐小屋</h2>
+
+        <section class="features">
+            <button id="randomButton">
+                <span>🎲</span>
+                随机点歌
+            </button>
+
+            <button id="favoriteButton">
+                <span>♡</span>
+                我的收藏
+            </button>
+
+            <button id="rankingButton">
+                <span>♛</span>
+                热门排行
+            </button>
+
+            <button id="historyButton">
+                <span>◷</span>
+                点歌历史
+            </button>
+
+            <button id="forgottenButton">
+                <span>☾</span>
+                许久未唱
+            </button>
+
+            <button id="statisticsButton">
+                <span>▥</span>
+                演唱统计
+            </button>
+        </section>
+
+        <!-- 歌曲列表 -->
+        <div class="section-title">
+            <h2>我的歌单</h2>
+            <button id="addButton" class="add-button">
+                ＋ 添加歌曲
+            </button>
+        </div>
+
+        <section id="songList" class="song-list">
+            <div class="empty">
+                暂无歌曲，等待添加 ♡
+            </div>
+        </section>
+
+    </main>
+
+  <!-- 自适应导航栏 -->
+
+<nav class="navigation">
+
+    <!-- 电脑端导航栏标题 -->
+
+    <div class="desktop-brand">
+
+        <div class="desktop-logo">
+            ♫
+        </div>
+
+        <h2>音乐手记</h2>
+
+        <p>Music Room ♡</p>
+
+    </div>
+
+    <!-- 导航按钮 -->
+
+    <button class="active">
+        ♫<span>歌单</span>
+    </button>
+
+    <button>
+        ♬<span>点歌</span>
+    </button>
+
+    <button>
+        ♡<span>粉丝</span>
+    </button>
+
+    <button>
+        ☆<span>待学</span>
+    </button>
+
+    <button>
+        ⚙<span>我的</span>
+    </button>
+
+    <!-- 电脑端导航栏底部 -->
+
+    <div class="desktop-footer">
+
+        <p>记录每一首歌</p>
+
+        <p>珍藏每一份陪伴</p>
+
+        <span>♡</span>
+
+    </div>
+
+</nav>
+
+<!-- 添加与编辑歌曲窗口 -->
+<dialog id="songDialog" class="music-dialog">
+
+    <form id="songForm">
+
+        <div class="dialog-header">
+            <h2 id="dialogTitle">♫ 添加歌曲</h2>
+            <button type="button"
+                    class="close-button"
+                    id="closeSongDialog">×</button>
+        </div>
+
+        <p class="dialog-description">
+            将喜欢的歌曲收入你的音乐手记
+        </p>
+
+        <label for="songName">歌曲名称</label>
+        <input id="songName"
+               placeholder="请输入歌名"
+               required>
+
+        <label for="songArtist">原唱歌手</label>
+        <input id="songArtist"
+               placeholder="请输入歌手"
+               required>
+
+        <label>歌曲风格</label>
+        <div id="styleOptions"
+             class="style-options"></div>
+
+        <div class="dialog-actions">
+            <button type="button"
+                    class="cancel-button"
+                    id="cancelSongDialog">
+                取消
+            </button>
+
+            <button type="submit"
+                    class="save-button">
+                保存歌曲
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+<!-- 粉丝点歌页面 -->
+<section id="requestPage" class="app" hidden>
+
+    <div class="section-title">
+        <h2>♡ 粉丝点歌</h2>
+
+        <button id="addRequestButton"
+                class="add-button">
+            ＋ 新增点歌
+        </button>
+    </div>
+
+    <section class="request-stats">
+
+        <div class="stat blue">
+            <strong id="totalRequests">0</strong>
+            <span>累计点歌</span>
+        </div>
+
+        <div class="stat pink">
+            <strong id="totalSung">0</strong>
+            <span>已演唱</span>
+        </div>
+
+        <div class="stat blue">
+            <strong id="totalPending">0</strong>
+            <span>待演唱</span>
+        </div>
+
+    </section>
+
+    <input id="requestSearch"
+           class="search"
+           placeholder="搜索歌曲、粉丝昵称、日期">
+
+    <div id="requestList"></div>
+
+</section>
+<!-- 新增点歌窗口 -->
+<dialog id="requestDialog" class="music-dialog">
+
+    <form id="requestForm">
+
+        <div class="dialog-header">
+            <h2>♫ 新增点歌</h2>
+        </div>
+
+        <label for="requestSong">选择歌曲</label>
+        <select id="requestSong" required></select>
+
+        <label for="fanName">粉丝昵称</label>
+        <input id="fanName"
+               placeholder="请输入粉丝昵称"
+               list="fanNames"
+               required>
+
+        <datalist id="fanNames"></datalist>
+
+        <label for="requestDate">点歌日期</label>
+        <input id="requestDate"
+               type="date"
+               required>
+
+        <label for="requestStatus">演唱状态</label>
+        <select id="requestStatus">
+            <option value="pending">待演唱</option>
+            <option value="sung">已演唱</option>
+        </select>
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="cancel-button"
+                    id="cancelRequest">
+                取消
+            </button>
+
+            <button type="submit"
+                    class="save-button">
+                保存记录
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+<!-- 粉丝专属档案页面 -->
+<section id="fanPage" class="app" hidden>
+
+    <h2>♡ 粉丝专属档案</h2>
+
+    <input id="fanSearch"
+           class="search"
+           placeholder="搜索粉丝昵称">
+
+    <div id="fanList"></div>
+
+    <div id="fanDetail" hidden></div>
+
+</section>
+<!-- 待学歌曲页面 -->
+<section id="learnPage" class="app" hidden>
+
+    <div class="section-title">
+
+        <h2>☆ 我的待学歌单</h2>
+
+        <button id="addLearnButton"
+                class="add-button">
+            ＋ 添加待学歌
+        </button>
+
+    </div>
+
+    <section class="request-stats">
+
+        <div class="stat blue">
+            <strong id="learnPending">0</strong>
+            <span>待学习</span>
+        </div>
+
+        <div class="stat pink">
+            <strong id="learnProgress">0</strong>
+            <span>学习中</span>
+        </div>
+
+        <div class="stat blue">
+            <strong id="learnCompleted">0</strong>
+            <span>已学会</span>
+        </div>
+
+    </section>
+
+    <input id="learnSearch"
+           class="search"
+           placeholder="搜索歌名、歌手、推荐粉丝...">
+
+    <div class="categories" id="learnCategories">
+
+        <button class="selected"
+                data-source="all">
+            全部
+        </button>
+
+        <button data-source="fan">
+            ♡ 粉丝让学
+        </button>
+
+        <button data-source="self">
+            ☆ 自己想学
+        </button>
+
+    </div>
+
+    <div id="learnList"></div>
+
+</section>
+<!-- 添加待学歌曲弹窗 -->
+<dialog id="learnDialog" class="music-dialog">
+
+    <form id="learnForm">
+
+        <div class="dialog-header">
+            <h2 id="learnDialogTitle">☆ 添加待学歌</h2>
+        </div>
+
+        <label for="learnName">歌曲名称</label>
+        <input id="learnName"
+               placeholder="请输入歌名"
+               required>
+
+        <label for="learnArtist">原唱歌手</label>
+        <input id="learnArtist"
+       placeholder="输入或选择歌手"
+       list="artistNames"
+       autocomplete="off"
+       required>
+
+<datalist id="artistNames"></datalist>
+
+        <label for="learnSource">歌曲来源</label>
+        <select id="learnSource">
+            <option value="fan">粉丝让学</option>
+            <option value="self">自己想学</option>
+        </select>
+
+        <div id="learnFanGroup">
+
+            <label for="learnFan">推荐粉丝</label>
+            <input id="learnFan"
+                   placeholder="请输入粉丝昵称"
+                   list="fanNames">
+
+        </div>
+
+        <label for="learnDate">添加日期</label>
+        <input id="learnDate"
+               type="date"
+               required>
+
+        <label for="learnStatus">学习进度</label>
+        <select id="learnStatus">
+            <option value="pending">待学习</option>
+            <option value="learning">学习中</option>
+            <option value="completed">已学会</option>
+        </select>
+<div id="learnCompletedDateGroup" hidden>
+
+    <label for="learnCompletedDate">
+        学会日期
+    </label>
+
+    <input id="learnCompletedDate"
+           type="date">
+
+</div>
+        <label for="learnNote">备注</label>
+        <input id="learnNote"
+               placeholder="选填">
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    class="cancel-button"
+                    id="cancelLearn">
+                取消
+            </button>
+
+            <button type="submit"
+                    class="save-button">
+                保存歌曲
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+<!-- 我的个人中心 -->
+
+<section id="profilePage" class="app" hidden>
+
+    <div class="section-title">
+        <h2>♡ 我的音乐手记</h2>
+    </div>
+
+    <div class="profile-header">
+
+        <div class="profile-avatar"
+             id="profileAvatar">
+            ♫
+        </div>
+
+        <div class="profile-info">
+            <h2 id="profileName">𝒀·寻钰🍼</h2>
+
+            <p id="profileBio">
+                用音乐记录每一份喜欢 ♡
+            </p>
+            <button id="editProfileButton"
+        class="edit-button"
+        type="button">
+    编辑资料
+</button>
+        </div>
+
+    </div>
+
+    <section class="request-stats">
+
+        <div class="stat blue">
+            <strong id="profileSongCount">0</strong>
+            <span>歌曲总数</span>
+        </div>
+
+        <div class="stat pink">
+            <strong id="profileRequestCount">0</strong>
+            <span>累计点歌</span>
+        </div>
+
+        <div class="stat blue">
+            <strong id="profileFanCount">0</strong>
+            <span>粉丝人数</span>
+        </div>
+
+    </section>
+<!-- 主题配色设置 -->
+
+<div class="theme-settings">
+
+    <h2>♡ 主题配色</h2>
+
+    <div id="themeOptions">
+
+        <button type="button" data-theme="bluepink">
+            蓝粉奶糖
+        </button>
+
+        <button type="button" data-theme="reed">
+            芦汀初雪
+        </button>
+
+        <button type="button" data-theme="mountain">
+            远山素影
+        </button>
+
+        <button type="button" data-theme="peachwater">
+            桃枝照水
+        </button>
+
+        <button type="button" data-theme="mist">
+            窗纱香灰
+        </button>
+
+        <button type="button" data-theme="ceramic">
+            陶碗酒痕
+        </button>
+
+        <button type="button" data-theme="tea">
+            疏林茶烟
+        </button>
+
+        <button type="button" data-theme="embroidery">
+            绣日摇风
+        </button>
+
+        <button type="button" data-theme="apricot">
+            杏林朝露
+        </button>
+
+        <button type="button" data-theme="snow">
+            雪尽霜余
+        </button>
+
+    </div>
+
+</div>
+
+<!-- 数据管理 -->
+
+<div class="data-settings">
+
+    <h2>♡ 数据管理</h2>
+
+    <div class="data-panel">
+
+        <!-- 导出备份 -->
+
+        <button type="button"
+                class="data-action"
+                id="exportDataButton">
+
+            <span class="data-icon">↓</span>
+
+            <span class="data-info">
+
+                <strong>导出数据备份</strong>
+
+                <small>保存全部音乐手记数据</small>
+
+            </span>
+
+            <span class="data-arrow">›</span>
+
+        </button>
+
+        <!-- 导入备份 -->
+
+        <button type="button"
+                class="data-action"
+                id="importDataButton">
+
+            <span class="data-icon">↑</span>
+
+            <span class="data-info">
+
+                <strong>导入备份数据</strong>
+
+                <small>从备份文件恢复音乐手记</small>
+
+            </span>
+
+            <span class="data-arrow">›</span>
+
+        </button>
+
+        <!-- 本地数据状态 -->
+
+        <button type="button"
+                class="data-action"
+                id="dataStatusButton">
+
+            <span class="data-icon">▤</span>
+
+            <span class="data-info">
+
+                <strong>本地数据状态</strong>
+
+                <small>查看数据数量和备份时间</small>
+
+            </span>
+
+            <span class="data-arrow">›</span>
+
+        </button>
+
+    </div>
+
+    <!-- 最近备份时间 -->
+
+    <p id="lastBackupTime"
+       class="backup-time">
+
+        最近备份：尚未备份
+
+    </p>
+
+    <p class="data-description">
+        每一首歌，每一份陪伴，都值得好好保存 ♡
+    </p>
+
+    <!-- 隐藏的备份文件选择器 -->
+
+    <input type="file"
+           id="backupFileInput"
+           accept=".json,application/json"
+           hidden>
+
+</div>
+
+</section>
+<!-- 编辑个人资料弹窗 -->
+
+<dialog id="profileDialog" class="music-dialog">
+
+    <form id="profileForm">
+
+        <div class="dialog-header">
+            <h2>♡ 编辑个人资料</h2>
+        </div>
+
+        <label for="editProfileName">昵称</label>
+
+        <input id="editProfileName"
+               placeholder="请输入昵称"
+               required>
+
+        <label for="editMusicTitle">歌单名称</label>
+
+        <input id="editMusicTitle"
+               placeholder="请输入歌单名称"
+               required>
+
+        <label for="editProfileBio">个性签名</label>
+
+        <input id="editProfileBio"
+               placeholder="请输入个性签名">
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    id="cancelProfile"
+                    class="cancel-button">
+                取消
+            </button>
+
+            <button type="submit"
+                    class="save-button">
+                保存资料
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+<input type="file"
+       id="avatarInput"
+       accept="image/*"
+       hidden>
+       <!-- 热门歌曲排行榜 -->
+
+<section id="rankingPage" class="app" hidden>
+
+    <div class="section-title">
+
+        <h2>♛ 热门歌曲排行榜</h2>
+
+        <button id="rankingBackButton"
+                class="back-button"
+                type="button">
+            返回歌单
+        </button>
+
+    </div>
+
+    <div id="rankingCategories" class="categories">
+
+        <button class="selected" data-period="all">
+            全部时间
+        </button>
+
+        <button data-period="month">
+            本月
+        </button>
+
+        <button data-period="year">
+            本年
+        </button>
+
+    </div>
+
+    <div id="rankingList"></div>
+
+</section>
+<!-- 许久未唱页面 -->
+
+<section class="app" id="forgottenPage" hidden>
+
+    <div class="section-header">
+
+        <h2>☾ 许久未唱</h2>
+
+        <button id="forgottenBackButton"
+                class="back-button">
+            返回歌单
+        </button>
+
+    </div>
+
+    <p class="forgotten-description">
+        那些被时间轻轻藏起来的旋律 ♡
+    </p>
+
+    <div class="categories" id="forgottenCategories">
+
+        <button data-days="30" class="selected">
+            30天以上
+        </button>
+
+        <button data-days="60">
+            60天以上
+        </button>
+
+        <button data-days="90">
+            90天以上
+        </button>
+
+        <button data-days="never">
+            从未演唱
+        </button>
+
+    </div>
+
+    <div id="forgottenList"></div>
+
+</section>
+<!-- 演唱统计页面 -->
+
+<section class="app" id="statisticsPage" hidden>
+
+    <div class="section-header">
+
+        <h2>♫ 演唱统计</h2>
+
+        <button id="statisticsBackButton"
+                class="back-button">
+            返回歌单
+        </button>
+
+    </div>
+
+    <p class="statistics-description">
+        每一次歌唱，都是值得收藏的时光 ♡
+    </p>
+
+    <!-- 时间筛选 -->
+
+    <div class="categories" id="statisticsCategories">
+
+        <button data-period="month" class="selected">
+            本月
+        </button>
+
+        <button data-period="year">
+            本年
+        </button>
+
+        <button data-period="all">
+            全部时间
+        </button>
+
+    </div>
+
+    <!-- 统计卡片 -->
+
+    <div class="statistics-summary">
+
+        <div class="statistics-item">
+            <strong id="singingTotal">0</strong>
+            <span>演唱次数</span>
+        </div>
+
+        <div class="statistics-item">
+            <strong id="singingSongCount">0</strong>
+            <span>演唱曲目</span>
+        </div>
+
+        <div class="statistics-item">
+            <strong id="singingDays">0</strong>
+            <span>演唱天数</span>
+        </div>
+
+        <div class="statistics-item">
+            <strong id="singingAverage">0</strong>
+            <span>日均演唱</span>
+        </div>
+
+    </div>
+
+    <!-- 演唱趋势 -->
+
+    <h3>演唱趋势</h3>
+
+    <div id="singingTrend"></div>
+
+    <!-- 演唱排行 -->
+
+    <h3>演唱频率排行</h3>
+
+    <div id="singingRanking"></div>
+
+    <!-- 演唱历史 -->
+
+    <h3>演唱历史</h3>
+
+    <div id="singingHistory"></div>
+
+</section>
+    <script src="script.js"></script>
+
+</body>
+</html>

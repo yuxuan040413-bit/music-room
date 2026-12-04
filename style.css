@@ -1,0 +1,2480 @@
+
+/* =========================
+   01. 全局主题配色
+   ========================= */
+
+:root {
+    --background: #EDF5FC;
+    --blue: #DCEBFA;
+    --pink: #F9E4EE;
+    --white: #FFFFFF;
+
+    --text-main: #344D68;
+    --text-secondary: #52677E;
+
+    --accent-blue: #577DA6;
+    --accent-pink: #A15D80;
+
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+
+    color: var(--text-main);
+
+    background: linear-gradient(
+        145deg,
+        #EAF4FF 0%,
+        #F4F3FC 50%,
+        #FCEAF2 100%
+    );
+
+    background-attachment: fixed;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    color: var(--text-main);
+    transition: 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.app {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 28px 18px 120px;
+}
+
+
+/* =========================
+   02. 头像和歌单名称
+   ========================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--pink);
+    color: var(--accent-pink);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 34px;
+
+    border: 3px solid white;
+    box-shadow: 0 4px 15px #A15D8015;
+}
+
+.profile {
+    flex: 1;
+    min-width: 0;
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.profile p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.settings {
+    background: transparent;
+    font-size: 25px;
+    color: var(--accent-blue);
+}
+
+
+/* =========================
+   03. 顶部数据统计
+   ========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    border-radius: var(--radius);
+    padding: 18px 5px;
+    text-align: center;
+}
+
+.blue {
+    background: var(--blue);
+    color: #42658C;
+}
+
+.pink {
+    background: var(--pink);
+    color: var(--accent-pink);
+}
+
+.stat strong {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.stat span {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* =========================
+   04. 搜索栏
+   ========================= */
+
+.search {
+    width: 100%;
+    padding: 15px 18px;
+
+    background: white;
+    border: 1px solid #D6E3EF;
+    border-radius: 16px;
+
+    outline: none;
+    color: var(--text-main);
+
+    font-size: 15px;
+    box-shadow: 0 3px 12px #344D6808;
+}
+
+.search::placeholder {
+    color: var(--text-secondary);
+}
+
+.search:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px #DCEBFA;
+}
+
+
+/* =========================
+   05. 标题与筛选
+   ========================= */
+
+h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 25px 0 15px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+select {
+    padding: 8px 12px;
+
+    color: var(--text-main);
+    background: white;
+
+    border: 1px solid #D6E3EF;
+    border-radius: 10px;
+
+    font-size: 13px;
+    outline: none;
+}
+
+
+/* =========================
+   06. 曲风分类
+   ========================= */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.categories button {
+    min-height: 70px;
+    padding: 15px 4px;
+
+    border-radius: 16px;
+    background: var(--blue);
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.categories button:nth-child(even) {
+    background: var(--pink);
+}
+
+.categories button:hover {
+    box-shadow: 0 3px 12px #344D6815;
+    transform: translateY(-2px);
+}
+
+.categories button.selected {
+    outline: 2px solid var(--accent-blue);
+}
+
+.categories button span {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+
+/* =========================
+   07. 音乐小屋功能入口
+   ========================= */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.features button {
+    background: white;
+
+    padding: 18px 5px;
+    border-radius: var(--radius);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    box-shadow: 0 4px 15px #344D6809;
+}
+
+.features button span {
+    width: 44px;
+    height: 44px;
+
+    margin: 0 auto 10px;
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--blue);
+    color: var(--accent-blue);
+
+    font-size: 26px;
+}
+
+.features button:nth-child(even) span {
+    background: var(--pink);
+    color: var(--accent-pink);
+}
+
+.features button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #344D6812;
+}
+
+
+/* =========================
+   08. 歌曲列表
+   ========================= */
+
+.add-button {
+    background: var(--pink);
+    color: var(--accent-pink);
+
+    padding: 10px 12px;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.empty {
+    background: white;
+
+    padding: 35px 15px;
+    border-radius: var(--radius);
+
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.song-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+    background: white;
+    border-radius: 16px;
+
+    box-shadow: 0 3px 12px #344D6808;
+}
+
+.song-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+    background: var(--blue);
+    color: var(--accent-blue);
+
+    font-size: 24px;
+}
+
+.song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.song-info h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.song-info p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.favorite {
+    background: transparent;
+    color: var(--accent-pink);
+    font-size: 26px;
+}
+
+
+/* =========================
+   09. 底部导航栏
+   ========================= */
+
+.navigation {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 650px;
+
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+
+    background: white;
+    border-radius: 24px 24px 0 0;
+
+    padding: 12px 6px;
+    padding-bottom: calc(
+        12px + env(safe-area-inset-bottom)
+    );
+
+    box-shadow: 0 -4px 25px #344D6810;
+
+    z-index: 100;
+}
+
+.navigation button {
+    background: transparent;
+    color: var(--accent-blue);
+    font-size: 25px;
+}
+
+.navigation button span {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.navigation button.active {
+    color: var(--accent-pink);
+}
+
+
+/* =========================
+   10. 小屏幕手机适配
+   ========================= */
+
+@media (max-width: 380px) {
+
+    .app {
+        padding: 20px 12px 110px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .avatar {
+        width: 54px;
+        height: 54px;
+    }
+
+    .stats,
+    .categories,
+    .features {
+        gap: 8px;
+    }
+
+    .categories button {
+        font-size: 12px;
+    }
+
+    .features button {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================
+   11. 歌曲操作按钮
+   ========================= */
+
+.song-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.edit-button {
+    background: var(--blue);
+    color: #42658C;
+
+    padding: 7px 10px;
+    border-radius: 9px;
+
+    font-size: 12px;
+}
+
+.delete-button {
+    background: var(--pink);
+    color: #A15D80;
+
+    padding: 7px 10px;
+    border-radius: 9px;
+
+    font-size: 12px;
+}
+
+.edit-button:hover {
+    background: #C6DDF5;
+}
+
+.delete-button:hover {
+    background: #F2CDDE;
+}
+
+.song-info h3 {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 420px) {
+
+    .song-card {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .song-actions {
+        gap: 4px;
+    }
+
+    .edit-button,
+    .delete-button {
+        padding: 6px;
+        font-size: 11px;
+    }
+
+    .song-icon {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+
+/* =========================
+   12. 淡蓝淡粉弹窗
+   ========================= */
+
+.music-dialog {
+    width: min(420px, 92vw);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    border: none;
+    border-radius: 24px;
+    padding: 24px;
+
+    background: white;
+    color: var(--text-main);
+
+    box-shadow: 0 15px 60px #344D6830;
+}
+
+.music-dialog::backdrop {
+    background: rgba(52, 77, 104, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dialog-header h2 {
+    margin: 0;
+}
+
+.close-button {
+    background: var(--blue);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.dialog-description {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 22px;
+}
+
+.music-dialog label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 15px 0 8px;
+}
+
+.music-dialog input,
+.music-dialog select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D6E3EF;
+    border-radius: 12px;
+    background: #F8FBFF;
+    color: var(--text-main);
+    font-size: 15px;
+    outline: none;
+}
+
+.music-dialog input:focus {
+    border-color: var(--accent-blue);
+}
+
+.style-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.style-options button {
+    background: var(--blue);
+    padding: 12px 5px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.style-options button:nth-child(even) {
+    background: var(--pink);
+}
+
+.style-options button.selected {
+    outline: 2px solid var(--accent-blue);
+    font-weight: 600;
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.dialog-actions button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.cancel-button {
+    background: #EDF2F7;
+}
+
+.save-button {
+    background: var(--pink);
+    color: #854362;
+}
+
+.save-button:hover {
+    background: #F1D1E1;
+}
+
+/* =========================
+   13. 粉丝点歌页面
+   ========================= */
+
+[hidden] {
+    display: none !important;
+}
+
+.request-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.request-card {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 15px;
+    box-shadow: 0 4px 15px #344D6808;
+}
+
+.request-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.request-header h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.request-header p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin: 0;
+}
+
+.request-count {
+    font-size: 13px;
+    color: #854362;
+    background: var(--pink);
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+.request-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-top: 1px solid #EDF1F6;
+}
+
+/* =========================
+   14. 粉丝专属档案样式
+   ========================= */
+
+.fan-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #854362;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.request-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.fan-link {
+    padding: 0;
+    background: transparent;
+    color: #854362;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.request-date {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.status-button {
+    background: var(--blue);
+    padding: 7px 9px;
+    border-radius: 9px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.status-button.sung {
+    background: #DDF1E6;
+    color: #356B50;
+}
+
+.fan-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    background: white;
+    border-radius: 18px;
+    padding: 16px;
+    margin-top: 12px;
+    text-align: left;
+}
+
+.fan-card .fan-avatar {
+    width: 48px;
+    height: 48px;
+}
+
+.fan-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.fan-info h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.fan-info p {
+    margin: 4px 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.fan-profile {
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        var(--pink)
+    );
+    border-radius: 22px;
+    padding: 25px;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.fan-profile .fan-avatar {
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    font-size: 26px;
+    border: 3px solid white;
+}
+
+.fan-profile h2 {
+    margin: 14px 0 8px;
+}
+
+.back-button {
+    background: var(--blue);
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+
+.timeline-item {
+    background: white;
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    border-left: 4px solid #D8A6C0;
+}
+
+.timeline-item h3 {
+    margin: 6px 0;
+    font-size: 16px;
+}
+
+/* 待学歌曲底部操作按钮 */
+
+.learn-status-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* 待学习按钮：淡蓝色 */
+
+.learn-status-row .learn-status {
+    background: #DCEBFA;
+    color: #42658C;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* 已学会按钮：淡粉色 */
+
+.learn-status-row .learn-complete {
+    background: #F8DDEB;
+    color: #A15D80;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    white-space: nowrap;
+    border: none;
+}
+
+/* 已完成状态 */
+
+.learn-status-row .learn-status.sung {
+    background: #DDEFE5;
+    color: #397A54;
+}
+
+.learn-complete:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* 个人中心头像与昵称 */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 20px;
+    margin-bottom: 20px;
+    background: linear-gradient(
+        135deg,
+        #E3EFFC,
+        #FCE6F0
+    );
+    border-radius: 22px;
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 4px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: #A15D80;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #B8C9DF40;
+}
+
+.profile-info h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #344D68;
+    margin: 0 0 8px;
+}
+
+.profile-info p {
+    font-size: 14px;
+    color: #71859C;
+    margin: 0;
+}
+
+/* ==============================
+   个性化主题配色
+   ============================== */
+
+.theme-settings {
+    margin-top: 25px;
+}
+
+.theme-settings h2 {
+    font-size: 20px;
+    color: var(--text-main);
+    margin-bottom: 16px;
+}
+
+#themeOptions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+#themeOptions button {
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 24px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* 蓝粉奶糖 */
+
+#themeOptions button[data-theme="bluepink"] {
+    background: linear-gradient(
+        135deg, #DCEBFA, #F8DDEB
+    );
+    color: #42658C;
+}
+
+/* 香芋紫 */
+
+#themeOptions button[data-theme="purple"] {
+    background: linear-gradient(
+        135deg, #E6DDF8, #F5E4F5
+    );
+    color: #65547D;
+}
+
+/* 薄荷绿 */
+
+#themeOptions button[data-theme="green"] {
+    background: linear-gradient(
+        135deg, #DCEEE3, #E5EFF8
+    );
+    color: #3D6857;
+}
+
+/* 蜜桃奶油 */
+
+#themeOptions button[data-theme="peach"] {
+    background: linear-gradient(
+        135deg, #FBE4D5, #F8DDE4
+    );
+    color: #88604D;
+}
+
+/* 选中效果 */
+
+#themeOptions button.selected {
+    border-color: currentColor;
+}
+
+#themeOptions button:hover {
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   全站主题颜色同步
+   ============================== */
+
+.profile-header {
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        var(--pink)
+    );
+}
+
+.profile-avatar {
+    color: var(--accent-pink);
+}
+
+.profile-info h2 {
+    color: var(--text-main);
+}
+
+.profile-info p {
+    color: var(--text-main);
+    opacity: 0.8;
+}
+
+.learn-status-row .learn-status {
+    background: var(--blue);
+    color: var(--accent-blue);
+}
+
+.learn-status-row .learn-complete {
+    background: var(--pink);
+    color: var(--accent-pink);
+}
+
+.learn-status-row .learn-status.sung {
+    background: #DDEFE5;
+    color: #397A54;
+}
+
+/* 十套国风主题按钮配色 */
+
+/* 01. 蓝粉奶糖 */
+#themeOptions button[data-theme="bluepink"] {
+    background: linear-gradient(135deg, #DCEBFA, #F8DDEB);
+    color: #42658C;
+}
+
+/* 02. 芦汀初雪 */
+#themeOptions button[data-theme="reed"] {
+    background: linear-gradient(135deg, #A1C1A1, #D2C4B2);
+    color: #354D3B;
+}
+
+/* 03. 远山素影 */
+#themeOptions button[data-theme="mountain"] {
+    background: linear-gradient(135deg, #A8BEDF, #D8C9BA);
+    color: #344962;
+}
+
+/* 04. 桃枝照水 */
+#themeOptions button[data-theme="peachwater"] {
+    background: linear-gradient(135deg, #E6A6AC, #A1C2B1);
+    color: #43584C;
+}
+
+/* 05. 窗纱香灰 */
+#themeOptions button[data-theme="mist"] {
+    background: linear-gradient(135deg, #B6A9C8, #9DBFC3);
+    color: #49445C;
+}
+
+/* 06. 陶碗酒痕 */
+#themeOptions button[data-theme="ceramic"] {
+    background: linear-gradient(135deg, #99B6B4, #DFB199);
+    color: #3E5351;
+}
+
+/* 07. 疏林茶烟 */
+#themeOptions button[data-theme="tea"] {
+    background: linear-gradient(135deg, #CBAF98, #DBB9A4);
+    color: #594638;
+}
+
+/* 08. 绣日摇风 */
+#themeOptions button[data-theme="embroidery"] {
+    background: linear-gradient(135deg, #EABFC3, #F2CB8E);
+    color: #654B40;
+}
+
+/* 09. 杏林朝露 */
+#themeOptions button[data-theme="apricot"] {
+    background: linear-gradient(135deg, #E8C49A, #9EB995);
+    color: #46563D;
+}
+
+/* 10. 雪尽霜余 */
+#themeOptions button[data-theme="snow"] {
+    background: linear-gradient(135deg, #C4C0C1, #BA9B92);
+    color: #514845;
+}
+
+
+/* 歌曲分类五色循环 */
+
+#categories button:nth-child(5n+1) {
+    background: var(--palette-1);
+}
+
+#categories button:nth-child(5n+2) {
+    background: var(--palette-2);
+}
+
+#categories button:nth-child(5n+3) {
+    background: var(--palette-3);
+}
+
+#categories button:nth-child(5n+4) {
+    background: var(--palette-4);
+}
+
+#categories button:nth-child(5n+5) {
+    background: var(--palette-5);
+}
+
+/* 统一分类文字颜色 */
+
+#categories button {
+    color: var(--text-main);
+}
+
+/* 当前选中的分类 */
+
+#categories button.selected {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: -2px;
+}
+
+/* 音乐小屋五色循环 */
+
+#randomButton {
+    --feature-color: var(--palette-1);
+}
+
+#favoriteButton {
+    --feature-color: var(--palette-2);
+}
+
+#rankingButton {
+    --feature-color: var(--palette-3);
+}
+
+#historyButton {
+    --feature-color: var(--palette-4);
+}
+
+#forgottenButton {
+    --feature-color: var(--palette-5);
+}
+
+#statisticsButton {
+    --feature-color: var(--palette-1);
+}
+
+/* 功能图标颜色 */
+
+#randomButton span:first-child,
+#favoriteButton span:first-child,
+#rankingButton span:first-child,
+#historyButton span:first-child,
+#forgottenButton span:first-child,
+#statisticsButton span:first-child {
+    background: var(--feature-color);
+    color: var(--text-main);
+}
+
+/* 首页统计卡片主题配色 */
+
+.stat:has(#songCount) {
+    background: var(--palette-1);
+    color: var(--text-main);
+}
+
+.stat:has(#requestCount) {
+    background: var(--palette-2);
+    color: var(--text-main);
+}
+
+.stat:has(#learnCount) {
+    background: var(--palette-3);
+    color: var(--text-main);
+}
+
+.stat:has(#fanCount) {
+    background: var(--palette-4);
+    color: var(--text-main);
+}
+
+/* 五色主题预览卡片 */
+
+#themeOptions button[data-theme] {
+    background: #FFFFFF;
+    color: var(--text-main);
+    padding: 14px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+}
+
+/* 五个颜色横向排列 */
+
+.theme-preview {
+    display: flex;
+    width: 100%;
+    height: 42px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+/* 单独的颜色块 */
+
+.theme-color {
+    display: block;
+    flex: 1;
+    height: 100%;
+}
+
+/* 主题名称 */
+
+.theme-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* 当前选中的主题 */
+
+#themeOptions button[data-theme].selected {
+    border-color: var(--accent-blue);
+    box-shadow: 0 3px 10px #0000000D;
+}
+
+/* ==============================
+   热门歌曲排行榜
+   ============================== */
+
+.ranking-card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.ranking-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ranking-number {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    background: var(--palette-5);
+    color: var(--text-main);
+}
+
+/* 前三名专属颜色 */
+
+.rank-1 {
+    background: #FBE9BD;
+    color: #98752F;
+}
+
+.rank-2 {
+    background: #E2E7EE;
+    color: #64768B;
+}
+
+.rank-3 {
+    background: #EED9C8;
+    color: #956A4D;
+}
+
+/* 歌曲信息 */
+
+.ranking-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ranking-info h3 {
+    font-size: 18px;
+    color: var(--text-main);
+    margin: 0 0 5px;
+}
+
+.ranking-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* 累计点歌次数 */
+
+.ranking-count {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.ranking-count strong {
+    font-size: 22px;
+    color: var(--text-main);
+}
+
+.ranking-count p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 5px 0 0;
+}
+
+/* 排名进度条 */
+
+.ranking-bar {
+    height: 8px;
+    background: #F1F1F1;
+    border-radius: 10px;
+    margin: 16px 0 12px;
+    overflow: hidden;
+}
+
+.ranking-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* 五色循环进度条 */
+
+.ranking-card:nth-child(5n+1) .ranking-fill {
+    background: var(--palette-1);
+}
+
+.ranking-card:nth-child(5n+2) .ranking-fill {
+    background: var(--palette-2);
+}
+
+.ranking-card:nth-child(5n+3) .ranking-fill {
+    background: var(--palette-3);
+}
+
+.ranking-card:nth-child(5n+4) .ranking-fill {
+    background: var(--palette-4);
+}
+
+.ranking-card:nth-child(5n+5) .ranking-fill {
+    background: var(--palette-5);
+}
+
+/* 已演唱与待演唱 */
+
+.ranking-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-main);
+}
+
+.ranking-sung {
+    background: var(--palette-3);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.ranking-pending {
+    background: var(--palette-2);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* ==============================
+   许久未唱页面
+   ============================== */
+
+.forgotten-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 10px 0 20px;
+}
+
+/* 时间筛选按钮 */
+
+#forgottenCategories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#forgottenCategories button {
+    color: var(--text-main);
+    font-size: 13px;
+    padding: 12px 4px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+}
+
+#forgottenCategories button:nth-child(1) {
+    background: var(--palette-1);
+}
+
+#forgottenCategories button:nth-child(2) {
+    background: var(--palette-2);
+}
+
+#forgottenCategories button:nth-child(3) {
+    background: var(--palette-3);
+}
+
+#forgottenCategories button:nth-child(4) {
+    background: var(--palette-4);
+}
+
+#forgottenCategories button.selected {
+    border-color: var(--accent-blue);
+}
+
+/* 歌曲数量 */
+
+.forgotten-count {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+/* 歌曲卡片 */
+
+.forgotten-card {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.forgotten-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.forgotten-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 24px;
+    color: var(--text-main);
+}
+
+/* 音乐图标五色循环 */
+
+.forgotten-card:nth-of-type(5n+1) .forgotten-icon {
+    background: var(--palette-1);
+}
+
+.forgotten-card:nth-of-type(5n+2) .forgotten-icon {
+    background: var(--palette-2);
+}
+
+.forgotten-card:nth-of-type(5n+3) .forgotten-icon {
+    background: var(--palette-3);
+}
+
+.forgotten-card:nth-of-type(5n+4) .forgotten-icon {
+    background: var(--palette-4);
+}
+
+.forgotten-card:nth-of-type(5n+5) .forgotten-icon {
+    background: var(--palette-5);
+}
+
+/* 歌曲信息 */
+
+.forgotten-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.forgotten-info h3 {
+    font-size: 17px;
+    color: var(--text-main);
+    margin: 0 0 5px;
+}
+
+.forgotten-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* 未演唱天数 */
+
+.forgotten-days {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-pink);
+    white-space: nowrap;
+}
+
+/* 卡片底部 */
+
+.forgotten-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #F0F0F0;
+    margin-top: 14px;
+    padding-top: 12px;
+}
+
+.forgotten-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.forgotten-sung-button {
+    background: var(--palette-5);
+    color: var(--text-main);
+    border: none;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.forgotten-sung-button:hover {
+    background: var(--palette-3);
+}
+
+/* ==============================
+   演唱趋势柱状图
+   ============================== */
+
+#singingTrend {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 12px 0 24px;
+    box-shadow: 0 3px 12px #00000008;
+    overflow-x: auto;
+}
+
+/* 图表整体 */
+
+.singing-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    width: 100%;
+    min-width: min-content;
+    padding: 10px 0;
+}
+
+/* 单个柱状图 */
+
+.singing-chart-column {
+    flex: 1;
+    min-width: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 柱状图上方的数字 */
+
+.singing-chart-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* 柱状图背景轨道 */
+
+.singing-chart-track {
+    width: 100%;
+    max-width: 46px;
+    height: 160px;
+    background: #F7F7F7;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+/* 五色柱状图 */
+
+.singing-chart-bar {
+    width: 100%;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.4s ease;
+}
+
+/* 底部日期标签 */
+
+.singing-chart-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* 横向滚动条 */
+
+#singingTrend::-webkit-scrollbar {
+    height: 5px;
+}
+
+#singingTrend::-webkit-scrollbar-thumb {
+    background: var(--palette-3);
+    border-radius: 10px;
+}
+
+#singingTrend::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ==============================
+   演唱统计页面
+   ============================== */
+
+.statistics-description {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 10px 0 20px;
+}
+
+/* 时间筛选按钮 */
+
+#statisticsCategories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#statisticsCategories button {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 12px;
+    color: var(--text-main);
+}
+
+#statisticsCategories button:nth-child(1) {
+    background: var(--palette-1);
+}
+
+#statisticsCategories button:nth-child(2) {
+    background: var(--palette-2);
+}
+
+#statisticsCategories button:nth-child(3) {
+    background: var(--palette-3);
+}
+
+#statisticsCategories button.selected {
+    border-color: var(--accent-blue);
+}
+
+/* 四个核心统计卡片 */
+
+.statistics-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.statistics-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 22px 12px;
+    border-radius: 18px;
+    color: var(--text-main);
+}
+
+.statistics-item:nth-child(1) {
+    background: var(--palette-1);
+}
+
+.statistics-item:nth-child(2) {
+    background: var(--palette-2);
+}
+
+.statistics-item:nth-child(3) {
+    background: var(--palette-3);
+}
+
+.statistics-item:nth-child(4) {
+    background: var(--palette-4);
+}
+
+.statistics-item strong {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.statistics-item span {
+    font-size: 14px;
+}
+
+/* 统计页面小标题 */
+
+#statisticsPage > h3 {
+    font-size: 18px;
+    color: var(--text-main);
+    margin: 24px 0 14px;
+}
+
+/* 演唱历史日期 */
+
+.singing-history-date {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 20px 0 10px;
+}
+
+/* 演唱历史卡片 */
+
+.singing-history-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+/* 音乐图标 */
+
+.singing-history-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 23px;
+    color: var(--text-main);
+}
+
+/* 歌曲信息 */
+
+.singing-history-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.singing-history-info h3 {
+    font-size: 16px;
+    color: var(--text-main);
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.singing-history-info p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 4px 0;
+}
+
+/* 点歌粉丝昵称 */
+
+.singing-history-fan {
+    color: var(--accent-pink);
+}
+
+/* 演唱来源标签 */
+
+.singing-history-source {
+    background: var(--palette-5);
+    color: var(--text-main);
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* 首页歌曲卡片优化 */
+
+.song-card {
+    align-items: center;
+    gap: 12px;
+}
+
+.song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.song-info h3 {
+    overflow-wrap: anywhere;
+}
+
+/* 最近一次演唱日期 */
+
+.song-info .song-last-sung {
+    font-size: 11px;
+    color: var(--accent-pink);
+    margin-top: 6px;
+}
+
+/* 歌曲操作区域 */
+
+.song-actions {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+/* 记录演唱按钮 */
+
+.song-singing-button {
+    grid-column: 1 / -1;
+    background: var(--palette-3);
+    color: var(--text-main);
+    border: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.song-singing-button:hover {
+    background: var(--palette-2);
+}
+
+/* 首页音乐图标五色循环 */
+
+.song-card:nth-child(5n+1) .song-icon {
+    background: var(--palette-1);
+}
+
+.song-card:nth-child(5n+2) .song-icon {
+    background: var(--palette-2);
+}
+
+.song-card:nth-child(5n+3) .song-icon {
+    background: var(--palette-3);
+}
+
+.song-card:nth-child(5n+4) .song-icon {
+    background: var(--palette-4);
+}
+
+.song-card:nth-child(5n+5) .song-icon {
+    background: var(--palette-5);
+}
+
+/* 首页歌曲操作按钮布局优化 */
+
+.song-actions {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-items: center;
+    gap: 6px;
+}
+
+/* 第一行：收藏、编辑、删除 */
+
+.song-actions .favorite,
+.song-actions .edit-button,
+.song-actions .delete-button {
+    grid-column: span 2;
+}
+
+/* 第二行：记录演唱、快捷点歌 */
+
+.song-actions .song-singing-button,
+.song-actions .song-request-button {
+    grid-column: span 3;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--text-main);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* 记录演唱 */
+
+.song-singing-button {
+    background: var(--palette-3);
+}
+
+/* 快捷点歌 */
+
+.song-request-button {
+    background: var(--palette-2);
+}
+
+.song-request-button:hover {
+    background: var(--palette-4);
+}
+
+/* ==============================
+   数据管理区域
+   ============================== */
+
+.data-settings {
+    margin-top: 28px;
+}
+
+.data-settings h2 {
+    font-size: 18px;
+    color: var(--text-main);
+    margin-bottom: 16px;
+}
+
+/* 数据管理面板 */
+
+.data-panel {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 6px 16px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+/* 功能按钮 */
+
+.data-action {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 18px 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.data-action:not(:last-child) {
+    border-bottom: 1px solid #F0F0F0;
+}
+
+/* 功能图标 */
+
+.data-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 26px;
+    color: var(--text-main);
+}
+
+.data-action:nth-child(1) .data-icon {
+    background: var(--palette-1);
+}
+
+.data-action:nth-child(2) .data-icon {
+    background: var(--palette-2);
+}
+
+.data-action:nth-child(3) .data-icon {
+    background: var(--palette-3);
+}
+
+/* 功能名称和说明 */
+
+.data-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+}
+
+.data-info strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.data-info small {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.data-arrow {
+    font-size: 24px;
+    color: var(--accent-blue);
+}
+
+/* 最近备份时间 */
+
+.backup-time {
+    background: var(--palette-4);
+    color: var(--text-main);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 14px;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* 底部温馨提示 */
+
+.data-description {
+    background: var(--palette-5);
+    color: var(--text-secondary);
+    border-radius: 12px;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.8;
+    margin: 12px 0 24px;
+    padding: 14px;
+}
+
+.data-action:hover {
+    opacity: 0.75;
+}
+
+/* ==============================
+   电脑端与手机端自适应布局
+   ============================== */
+
+/* 手机端隐藏电脑专属内容 */
+
+.desktop-brand,
+.desktop-footer {
+    display: none;
+}
+
+/* 电脑端布局 */
+
+@media screen and (min-width: 1024px) {
+
+    body {
+        padding-left: 250px;
+        padding-bottom: 30px;
+        box-sizing: border-box;
+    }
+
+    /* 左侧固定导航栏 */
+
+    .navigation {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: auto;
+
+        width: 230px;
+        max-width: none;
+        height: 100vh;
+
+        transform: none;
+        margin: 0;
+        padding: 24px 16px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 12px;
+
+        background: #FFFFFF;
+        border-radius: 0 24px 24px 0;
+        border: none;
+
+        box-sizing: border-box;
+        box-shadow: 4px 0 20px #00000008;
+
+        overflow-y: auto;
+        z-index: 100;
+    }
+
+    /* 导航栏顶部 */
+
+    .desktop-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0 24px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #EEEEEE;
+    }
+
+    .desktop-logo {
+        width: 76px;
+        height: 76px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: var(--palette-2);
+        color: var(--text-main);
+
+        border-radius: 50%;
+        font-size: 36px;
+        margin-bottom: 14px;
+    }
+
+    .desktop-brand h2 {
+        font-size: 22px;
+        color: var(--text-main);
+        margin: 0;
+    }
+
+    .desktop-brand p {
+        color: var(--text-secondary);
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    /* 左侧导航按钮 */
+
+    .navigation button {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+
+        flex: none;
+        gap: 18px;
+
+        width: 100%;
+        padding: 16px 20px;
+
+        background: transparent;
+        color: var(--text-main);
+
+        border: none;
+        border-radius: 14px;
+
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .navigation button span {
+        font-size: 16px;
+        margin: 0;
+    }
+
+    .navigation button:hover {
+        background: var(--palette-5);
+    }
+
+    .navigation button.active {
+        background: var(--palette-1);
+        color: var(--text-main);
+        font-weight: 600;
+    }
+
+    /* 导航栏底部文字 */
+
+    .desktop-footer {
+        display: block;
+        margin-top: auto;
+        padding: 24px 0 10px;
+
+        text-align: center;
+        border-top: 1px solid #EEEEEE;
+
+        color: var(--text-secondary);
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .desktop-footer span {
+        color: var(--accent-pink);
+        font-size: 24px;
+    }
+
+    /* 右侧内容区域 */
+
+    .app {
+        width: calc(100% - 40px);
+        max-width: 1100px;
+
+        margin: 24px auto;
+        padding: 24px;
+
+        box-sizing: border-box;
+    }
+}
+
+/* ==============================
+   电脑端宽屏布局优化
+   ============================== */
+
+@media screen and (min-width: 1024px) {
+
+    /* 歌曲分类 */
+
+    #categories {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+    }
+
+    #categories button {
+        padding: 16px 10px;
+    }
+
+    /* 歌曲列表双列布局 */
+
+    #songList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    #songList .song-card {
+        margin: 0;
+        padding: 16px;
+        min-width: 0;
+    }
+
+    #songList .empty {
+        grid-column: 1 / -1;
+    }
+
+    /* 主题配色卡片 */
+
+    #themeOptions {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    /* 演唱统计卡片 */
+
+    .statistics-summary {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+}
+
+/* 中等宽度电脑屏幕 */
+
+@media screen and (min-width: 1024px)
+              and (max-width: 1250px) {
+
+    #songList {
+        grid-template-columns: 1fr;
+    }
+
+    #themeOptions {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+/* ==============================
+   电脑端音乐小屋布局
+   ============================== */
+
+@media screen and (min-width: 1024px) {
+
+    /* 自动定位音乐小屋功能容器 */
+
+    div:has(> #randomButton):has(> #statisticsButton) {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    #randomButton,
+    #favoriteButton,
+    #rankingButton,
+    #historyButton,
+    #forgottenButton,
+    #statisticsButton {
+        width: 100%;
+        min-width: 0;
+        min-height: 110px;
+        padding: 16px 8px;
+        box-sizing: border-box;
+        border-radius: 18px;
+        transition: transform 0.2s ease,
+                    box-shadow 0.2s ease;
+    }
+
+    /* 鼠标悬停效果 */
+
+    #randomButton:hover,
+    #favoriteButton:hover,
+    #rankingButton:hover,
+    #historyButton:hover,
+    #forgottenButton:hover,
+    #statisticsButton:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px #0000000D;
+    }
+}
+
+/* 中等宽度电脑屏幕 */
+
+@media screen and (min-width: 1024px)
+              and (max-width: 1250px) {
+
+    div:has(> #randomButton):has(> #statisticsButton) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ==============================
+   手机端布局优化
+   ============================== */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* 页面内容 */
+
+    .app {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+
+        padding: 16px;
+        padding-bottom: calc(
+            110px + env(safe-area-inset-bottom)
+        );
+
+        box-sizing: border-box;
+    }
+
+    /* 首页标题 */
+
+    .header .profile {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .header .profile h1 {
+        font-size: 19px;
+        overflow-wrap: anywhere;
+    }
+
+    .header .profile p {
+        font-size: 11px;
+    }
+
+    /* 歌曲卡片 */
+
+    .song-card {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .song-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .song-info {
+        min-width: 0;
+    }
+
+    /* 操作按钮独占一行 */
+
+    .song-actions {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .song-actions .favorite,
+    .song-actions .edit-button,
+    .song-actions .delete-button {
+        grid-column: span 2;
+    }
+
+    .song-actions .song-singing-button,
+    .song-actions .song-request-button {
+        grid-column: span 3;
+    }
+
+    .song-actions button {
+        min-height: 36px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* 手机底部导航 */
+
+    .navigation {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        width: 100%;
+        max-width: none;
+
+        transform: none;
+
+        padding: 10px 8px;
+        padding-bottom: calc(
+            10px + env(safe-area-inset-bottom)
+        );
+
+        box-sizing: border-box;
+        z-index: 100;
+    }
+
+    .navigation button {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* 弹窗适应手机屏幕 */
+
+    .music-dialog {
+        width: calc(100% - 32px);
+        max-width: 450px;
+        max-height: 85dvh;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+}
