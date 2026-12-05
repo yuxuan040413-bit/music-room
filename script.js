@@ -10850,6 +10850,7 @@ async function checkAdminIdentity(user) {
 
 // ==============================
 // 提交登录表单
+// 支持用户名及原有邮箱登录
 // ==============================
 
 document.getElementById("adminLoginForm")
@@ -10857,7 +10858,7 @@ document.getElementById("adminLoginForm")
 
         event.preventDefault();
 
-        const email = document
+        const username = document
             .getElementById("adminEmail")
             .value.trim();
 
@@ -10870,6 +10871,47 @@ document.getElementById("adminLoginForm")
 
         const button =
             document.getElementById("confirmAdminLogin");
+
+
+        // 防止重复提交
+
+        if (button.disabled) return;
+
+
+        // 检查输入内容
+
+        if (!username || !password) {
+
+            message.textContent =
+                "请输入用户名和密码";
+
+            return;
+        }
+
+
+        // 用户名自动转换为后台邮箱
+        // 同时兼容原有完整邮箱登录
+
+        let email;
+
+        if (username.includes("@")) {
+
+            email = username.toLowerCase();
+
+        } else {
+
+            if (!/^[a-zA-Z0-9._-]+$/.test(username)) {
+
+                message.textContent =
+                    "用户名只能包含字母、数字、下划线、点和连字符";
+
+                return;
+            }
+
+            email =
+                username.toLowerCase() + "@example.com";
+        }
+
 
         button.disabled = true;
 
@@ -10891,9 +10933,10 @@ document.getElementById("adminLoginForm")
             if (error) {
 
                 throw new Error(
-                    "登录失败，请检查邮箱和密码"
+                    "登录失败，请检查用户名和密码"
                 );
             }
+
 
             // 检查管理员名单
 
@@ -10907,12 +10950,16 @@ document.getElementById("adminLoginForm")
                 );
             }
 
+
+            // 登录成功
+
             message.textContent = "登录成功 ♡";
 
             document.getElementById("adminPassword")
                 .value = "";
 
             adminDialog.close();
+
 
             // 更新账号显示
 
@@ -10960,7 +11007,7 @@ function updateAccountStatus() {
 
             ? "拥有音乐手记管理权限"
 
-            : "当前仅可浏览公开歌单及切换主题";
+            : "当前可浏览公开歌单、点歌及切换主题";
 
     document.getElementById("adminLoginButton")
         .hidden = isAdmin;
@@ -11337,6 +11384,7 @@ window.addEventListener(
     restoreAdminSession
 );
 
+
 // ==============================
 // 34. 自动加载云端歌单
 // ==============================
@@ -11386,12 +11434,14 @@ async function loadCloudSongs() {
     }
 }
 
+
 // 首次打开网页时加载
 
 window.addEventListener(
     "DOMContentLoaded",
     loadCloudSongs
 );
+
 
 // 登录或退出时重新加载
 
@@ -11408,6 +11458,7 @@ cloudSongsObserver.observe(
         subtree: true
     }
 );
+
 
 // ==============================
 // 35. 自动加载云端粉丝及点歌记录
@@ -11498,12 +11549,14 @@ async function loadCloudRequests() {
     }
 }
 
+
 // 首次打开网页时加载
 
 window.addEventListener(
     "DOMContentLoaded",
     loadCloudRequests
 );
+
 
 // 登录及退出时重新加载
 
