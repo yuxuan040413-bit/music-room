@@ -5598,7 +5598,7 @@ document.getElementById("learnStatus")
     .addEventListener("change", updateLearnCompletedDate);
  
   // ==============================
-// 24. 个人头像上传与云端保存
+// 24. 个人头像上传、保护与云端保存
 // ==============================
 
 const profileAvatar =
@@ -5611,25 +5611,97 @@ let avatarSaving = false;
 
 
 // ==============================
-// 显示头像并同步所有页面
+// 获取所有页面的头像容器
 // ==============================
 
-function displayAvatar(url) {
+function getAvatarContainers() {
 
-    const avatars = [
+    return [
 
         document.getElementById("profileAvatar"),
 
         document.querySelector(".header .avatar"),
 
         document.querySelector(".desktop-logo")
-    ];
+
+    ].filter(Boolean);
+}
+
+
+// ==============================
+// 设置头像防保存保护
+// ==============================
+
+function protectAvatar(avatar) {
+
+    if (!avatar) return;
+
+
+    // 防止重复绑定保护事件
+
+    if (avatar.dataset.avatarProtected === "true") {
+
+        return;
+    }
+
+    avatar.dataset.avatarProtected = "true";
+
+
+    // 禁止游客右键保存头像
+
+    avatar.addEventListener("contextmenu", event => {
+
+        if (!isAdmin) {
+
+            event.preventDefault();
+
+            event.stopPropagation();
+        }
+    });
+
+
+    // 禁止游客拖拽头像
+
+    avatar.addEventListener("dragstart", event => {
+
+        if (!isAdmin) {
+
+            event.preventDefault();
+
+            event.stopPropagation();
+        }
+    });
+
+
+    // 禁止游客选中头像
+
+    avatar.addEventListener("selectstart", event => {
+
+        if (!isAdmin) {
+
+            event.preventDefault();
+        }
+    });
+}
+
+
+// ==============================
+// 显示头像并同步所有页面
+// ==============================
+
+function displayAvatar(url) {
+
+    const avatars = getAvatarContainers();
 
     avatars.forEach(avatar => {
 
-        if (!avatar) return;
-
         avatar.replaceChildren();
+
+
+        // 设置头像保护
+
+        protectAvatar(avatar);
+
 
         // 没有头像时显示默认图标
 
@@ -5639,6 +5711,7 @@ function displayAvatar(url) {
 
             return;
         }
+
 
         const img = document.createElement("img");
 
@@ -5654,8 +5727,51 @@ function displayAvatar(url) {
 
         img.style.borderRadius = "50%";
 
+
+        // 设置图片拖拽权限
+
+        img.draggable = isAdmin;
+
+
+        // 游客无法直接操作头像图片
+
+        img.style.pointerEvents =
+
+            isAdmin ? "auto" : "none";
+
+
+        // 禁止游客选中图片
+
+        img.style.userSelect =
+
+            isAdmin ? "auto" : "none";
+
+        img.style.webkitUserSelect =
+
+            isAdmin ? "auto" : "none";
+
+
+        // 禁止手机长按图片菜单
+
+        img.style.webkitTouchCallout =
+
+            isAdmin ? "default" : "none";
+
+
+        // 禁止游客拖动图片
+
+        img.style.webkitUserDrag =
+
+            isAdmin ? "auto" : "none";
+
+
         avatar.appendChild(img);
     });
+
+
+    // 同步当前头像操作权限
+
+    updateAvatarPermission();
 }
 
 
@@ -5665,6 +5781,67 @@ function displayAvatar(url) {
 
 function updateAvatarPermission() {
 
+    const avatars = getAvatarContainers();
+
+
+    avatars.forEach(avatar => {
+
+        // 确保所有头像都受到保护
+
+        protectAvatar(avatar);
+
+
+        // 游客禁止长按菜单
+
+        avatar.style.webkitTouchCallout =
+
+            isAdmin ? "default" : "none";
+
+
+        // 游客禁止选择头像
+
+        avatar.style.userSelect =
+
+            isAdmin ? "auto" : "none";
+
+        avatar.style.webkitUserSelect =
+
+            isAdmin ? "auto" : "none";
+
+
+        // 更新头像图片权限
+
+        const img = avatar.querySelector("img");
+
+        if (img) {
+
+            img.draggable = isAdmin;
+
+            img.style.pointerEvents =
+
+                isAdmin ? "auto" : "none";
+
+            img.style.userSelect =
+
+                isAdmin ? "auto" : "none";
+
+            img.style.webkitUserSelect =
+
+                isAdmin ? "auto" : "none";
+
+            img.style.webkitTouchCallout =
+
+                isAdmin ? "default" : "none";
+
+            img.style.webkitUserDrag =
+
+                isAdmin ? "auto" : "none";
+        }
+    });
+
+
+    // 管理员可以点击更换头像
+
     profileAvatar.style.cursor =
 
         isAdmin ? "pointer" : "default";
@@ -5672,6 +5849,9 @@ function updateAvatarPermission() {
     profileAvatar.title =
 
         isAdmin ? "点击更换头像" : "";
+
+
+    // 禁止游客选择上传图片
 
     avatarInput.disabled = !isAdmin;
 

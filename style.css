@@ -3875,3 +3875,38 @@ body:not(.admin-mode) .singing-history-actions {
         gap: 8px;
     }
 }
+
+/* ==============================
+   头像防保存保护
+   ============================== */
+
+#profileAvatar,
+.header .avatar,
+.desktop-logo {
+
+    -webkit-touch-callout: none;
+
+    -webkit-user-select: none;
+
+    -moz-user-select: none;
+
+    -ms-user-select: none;
+
+    user-select: none;
+}
+
+
+/* 禁止直接拖拽头像图片 */
+
+#profileAvatar img,
+.header .avatar img,
+.desktop-logo img {
+
+    -webkit-user-drag: none;
+
+    -webkit-touch-callout: none;
+
+    -webkit-user-select: none;
+
+    user-select: none;
+}
