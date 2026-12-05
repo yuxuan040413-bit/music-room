@@ -11567,50 +11567,128 @@ window.addEventListener(
 
 // ==============================
 // 34. 自动加载云端歌单
+// 保留原有数据，无闪烁更新
 // ==============================
 
 let songLoadVersion = 0;
 
+
+// 比较云端数据是否发生变化
+
+function hasCloudDataChanged(oldData, newData) {
+
+    return JSON.stringify(oldData) !==
+        JSON.stringify(newData);
+}
+
+
+// 自动加载云端歌单
+
 async function loadCloudSongs() {
 
     const version = ++songLoadVersion;
+
     const adminAtStart = isAdmin;
-
-    songs = [];
-    favoritesOnly = false;
-
-    renderCategories();
-    renderSongs();
 
     try {
 
+        // 保留当前歌单，后台读取最新数据
+
         const cloudSongs = await fetchCloudSongs();
 
+
+        // 防止旧请求覆盖最新数据
+
         if (
+
             version !== songLoadVersion ||
+
             adminAtStart !== isAdmin
+
         ) {
+
             return;
         }
 
+
+        // 检查数据是否发生变化
+
+        const changed = hasCloudDataChanged(
+
+            songs,
+
+            cloudSongs
+        );
+
+
+        // 更新云端歌单数据
+
         songs = cloudSongs;
 
-        renderCategories();
-        renderSongs();
+
+        // 游客不能使用私人收藏筛选
+
+        if (!isAdmin) {
+
+            favoritesOnly = false;
+        }
+
+
+        // 仅在数据发生变化时更新界面
+
+        if (changed) {
+
+            renderCategories();
+
+            renderSongs();
+
+            if (isAdmin) {
+
+                renderForgottenSongs();
+
+                renderStatistics();
+            }
+        }
+
 
         console.log(
-            "云端歌单加载成功 ♡",
+
+            "云端歌单同步成功 ♡",
+
             songs.length,
+
             "首歌曲"
         );
 
     } catch (error) {
 
-        if (version !== songLoadVersion) return;
+        if (
 
-        console.error("云端歌单加载失败：", error);
+            version !== songLoadVersion ||
 
-        songList.textContent = "歌单加载失败，请刷新重试。";
+            adminAtStart !== isAdmin
+
+        ) {
+
+            return;
+        }
+
+        console.error(
+
+            "云端歌单加载失败：",
+
+            error
+        );
+
+
+        // 已有歌单继续显示，不清空页面
+
+        if (songs.length === 0) {
+
+            songList.textContent =
+
+                "歌单加载失败，请稍后重试。";
+        }
     }
 }
 
@@ -11618,23 +11696,31 @@ async function loadCloudSongs() {
 // 首次打开网页时加载
 
 window.addEventListener(
+
     "DOMContentLoaded",
+
     loadCloudSongs
 );
 
 
 // 登录或退出时重新加载
 
-const cloudSongsObserver = new MutationObserver(() => {
+const cloudSongsObserver =
+    new MutationObserver(() => {
 
-    loadCloudSongs();
-});
+        loadCloudSongs();
+    });
 
 cloudSongsObserver.observe(
+
     document.getElementById("accountStatus"),
+
     {
+
         childList: true,
+
         characterData: true,
+
         subtree: true
     }
 );
@@ -11642,6 +11728,7 @@ cloudSongsObserver.observe(
 
 // ==============================
 // 35. 自动加载云端粉丝及点歌记录
+// 保留原有列表，无闪烁更新
 // ==============================
 
 let requestLoadVersion = 0;
@@ -11650,51 +11737,14 @@ async function loadCloudRequests() {
 
     const version = ++requestLoadVersion;
 
-    // 清空当前私人数据
-
-    fans = [];
-
-    requests = [];
-
-    updateRequestCounts();
-
-    renderFans();
-
-    renderRequests();
-
-    renderSongs();
 
     // 游客不读取私人数据
 
     if (!isAdmin) {
 
-        document.getElementById("fanDetail")
-            .replaceChildren();
+        fans = [];
 
-        return;
-    }
-
-    try {
-
-        const result = await fetchCloudRequests();
-
-        // 防止退出登录后重新显示私人数据
-
-        if (
-            !isAdmin ||
-            version !== requestLoadVersion
-        ) {
-
-            return;
-        }
-
-        // 更新网页数据
-
-        fans = result.fans;
-
-        requests = result.requests;
-
-        // 刷新相关页面
+        requests = [];
 
         updateRequestCounts();
 
@@ -11704,26 +11754,116 @@ async function loadCloudRequests() {
 
         renderSongs();
 
-        renderProfile();
+        document.getElementById("fanDetail")
+            .replaceChildren();
+
+        return;
+    }
+
+    try {
+
+        // 后台读取云端数据
+        // 不提前清空当前列表
+
+        const result = await fetchCloudRequests();
+
+
+        // 防止退出登录后重新显示私人数据
+
+        if (
+
+            !isAdmin ||
+
+            version !== requestLoadVersion
+
+        ) {
+
+            return;
+        }
+
+
+        // 检查粉丝及点歌数据是否变化
+
+        const fansChanged = hasCloudDataChanged(
+
+            fans,
+
+            result.fans
+        );
+
+        const requestsChanged = hasCloudDataChanged(
+
+            requests,
+
+            result.requests
+        );
+
+
+        // 保存最新云端数据
+
+        fans = result.fans;
+
+        requests = result.requests;
+
+
+        // 仅更新发生变化的内容
+
+        if (fansChanged || requestsChanged) {
+
+            updateRequestCounts();
+
+            renderFans();
+
+            renderRequests();
+
+            renderSongs();
+
+            renderProfile();
+
+            renderForgottenSongs();
+
+            renderStatistics();
+        }
+
 
         console.log(
-            "云端粉丝加载成功 ♡",
+
+            "云端粉丝同步成功 ♡",
+
             fans.length,
+
             "位粉丝"
         );
 
         console.log(
-            "云端点歌记录加载成功 ♡",
+
+            "云端点歌同步成功 ♡",
+
             requests.length,
+
             "条记录"
         );
 
     } catch (error) {
 
-        if (version !== requestLoadVersion) return;
+        if (
+
+            !isAdmin ||
+
+            version !== requestLoadVersion
+
+        ) {
+
+            return;
+        }
+
+
+        // 同步失败时保留现有数据
 
         console.error(
+
             "云端粉丝及点歌加载失败：",
+
             error
         );
     }
@@ -11733,7 +11873,9 @@ async function loadCloudRequests() {
 // 首次打开网页时加载
 
 window.addEventListener(
+
     "DOMContentLoaded",
+
     loadCloudRequests
 );
 
@@ -11747,16 +11889,23 @@ const cloudRequestsObserver =
     });
 
 cloudRequestsObserver.observe(
+
     document.getElementById("accountStatus"),
+
     {
+
         childList: true,
+
         characterData: true,
+
         subtree: true
     }
 );
 
+
 // ==============================
 // 36. 自动加载云端待学歌曲
+// 保留筛选条件及编辑状态
 // ==============================
 
 let learningLoadVersion = 0;
@@ -11765,19 +11914,18 @@ async function loadCloudLearningSongs() {
 
     const version = ++learningLoadVersion;
 
-    // 清空原有待学数据
-
-    learningSongs = [];
-
-    currentLearnSource = "all";
-
-    editingLearnId = null;
-
-    renderLearningSongs();
 
     // 游客不读取私人待学数据
 
     if (!isAdmin) {
+
+        learningSongs = [];
+
+        currentLearnSource = "all";
+
+        editingLearnId = null;
+
+        renderLearningSongs();
 
         document.getElementById("learnCount")
             .textContent = "0";
@@ -11801,56 +11949,105 @@ async function loadCloudLearningSongs() {
 
     try {
 
-        // 读取云端待学歌曲
+        // 保留原有数据及筛选状态
 
         const result =
             await fetchCloudLearningSongs();
 
+
         // 防止退出登录后重新加载私人数据
 
         if (
+
             !isAdmin ||
+
             version !== learningLoadVersion
+
         ) {
 
             return;
         }
 
+
+        // 检查待学数据是否发生变化
+
+        const changed = hasCloudDataChanged(
+
+            learningSongs,
+
+            result
+        );
+
+
+        // 更新最新数据
+
         learningSongs = result;
 
-        // 刷新待学页面及首页统计
 
-        renderLearningSongs();
+        // 数据发生变化才重新渲染
+
+        if (changed) {
+
+            renderLearningSongs();
+
+            renderProfile();
+
+            renderStatistics();
+        }
+
 
         console.log(
-            "云端待学歌曲加载成功 ♡",
+
+            "云端待学歌曲同步成功 ♡",
+
             learningSongs.length,
+
             "首歌曲"
         );
 
     } catch (error) {
 
-        if (version !== learningLoadVersion) {
+        if (
+
+            !isAdmin ||
+
+            version !== learningLoadVersion
+
+        ) {
+
             return;
         }
 
         console.error(
+
             "云端待学歌曲加载失败：",
+
             error
         );
 
-        document.getElementById("learnList")
-            .textContent =
-                "待学歌曲加载失败，请刷新重试。";
+
+        // 已有待学歌曲继续显示
+
+        if (learningSongs.length === 0) {
+
+            document.getElementById("learnList")
+                .textContent =
+
+                    "待学歌曲加载失败，请稍后重试。";
+        }
     }
 }
+
 
 // 首次打开网页时加载
 
 window.addEventListener(
+
     "DOMContentLoaded",
+
     loadCloudLearningSongs
 );
+
 
 // 登录及退出时重新加载
 
@@ -11861,16 +12058,23 @@ const cloudLearningObserver =
     });
 
 cloudLearningObserver.observe(
+
     document.getElementById("accountStatus"),
+
     {
+
         childList: true,
+
         characterData: true,
+
         subtree: true
     }
 );
 
+
 // ==============================
 // 37. 自动加载云端演唱记录
+// 无闪烁同步演唱统计
 // ==============================
 
 let singingLoadVersion = 0;
@@ -11878,6 +12082,7 @@ let singingLoadVersion = 0;
 async function loadCloudSingingRecords() {
 
     const version = ++singingLoadVersion;
+
 
     // 游客不读取私人演唱数据
 
@@ -11896,40 +12101,66 @@ async function loadCloudSingingRecords() {
 
     try {
 
-        // 读取云端演唱记录
+        // 后台读取最新演唱记录
 
         const result =
             await fetchCloudSingingRecords();
 
+
         // 防止退出登录后返回私人记录
 
         if (
+
             !isAdmin ||
+
             version !== singingLoadVersion
+
         ) {
 
             return;
         }
 
+
+        // 检查演唱记录是否发生变化
+
+        const changed = hasCloudDataChanged(
+
+            singingRecords,
+
+            result
+        );
+
+
         // 更新演唱记录
 
         singingRecords = result;
 
-        // 更新首页歌曲最近演唱日期
 
-        renderSongs();
+        // 仅在数据变化时刷新相关界面
 
-        // 更新许久未唱列表
+        if (changed) {
 
-        renderForgottenSongs();
+            // 更新首页歌曲最近演唱日期
 
-        // 更新演唱统计
+            renderSongs();
 
-        renderStatistics();
+
+            // 更新许久未唱列表
+
+            renderForgottenSongs();
+
+
+            // 更新演唱统计及排行榜
+
+            renderStatistics();
+
+            renderProfile();
+        }
+
 
         console.log(
 
-            "云端演唱记录加载成功 ♡",
+            "云端演唱记录同步成功 ♡",
 
             singingRecords.length,
 
@@ -11938,23 +12169,39 @@ async function loadCloudSingingRecords() {
 
     } catch (error) {
 
-        if (version !== singingLoadVersion) {
+        if (
+
+            !isAdmin ||
+
+            version !== singingLoadVersion
+
+        ) {
+
             return;
         }
 
+
+        // 同步失败时保留原来的演唱记录
+
         console.error(
+
             "云端演唱记录加载失败：",
+
             error
         );
     }
 }
 
+
 // 首次打开网页时加载
 
 window.addEventListener(
+
     "DOMContentLoaded",
+
     loadCloudSingingRecords
 );
+
 
 // 登录及退出时自动更新
 
@@ -11965,10 +12212,15 @@ const cloudSingingObserver =
     });
 
 cloudSingingObserver.observe(
+
     document.getElementById("accountStatus"),
+
     {
+
         childList: true,
+
         characterData: true,
+
         subtree: true
     }
 );
@@ -12107,70 +12359,213 @@ guestThemeAccountObserver.observe(
 
 // ==============================
 // 39. 自动加载云端网站配置
+// 无闪烁同步头像、资料及主题
 // ==============================
 
 let settingsLoadVersion = 0;
+
+let cloudSettingsInitialized = false;
+
+let settingsLastAdminState = null;
+
 
 async function loadCloudMusicSettings() {
 
     const version = ++settingsLoadVersion;
 
+    const adminAtStart = isAdmin;
+
     try {
 
-        // 读取云端公开配置
+        // ==============================
+        // 后台读取云端公开配置
+        // 保留当前页面显示
+        // ==============================
 
         const result =
             await fetchCloudMusicSettings();
 
+
         // 防止旧请求覆盖新配置
 
-        if (version !== settingsLoadVersion) {
+        if (
+
+            version !== settingsLoadVersion ||
+
+            adminAtStart !== isAdmin
+
+        ) {
 
             return;
         }
 
-        // 更新网站配置
+
+        // 检查云端配置是否有效
+
+        if (!result) {
+
+            throw new Error("未读取到网站配置");
+        }
+
+
+        // ==============================
+        // 判断是否首次加载
+        // ==============================
+
+        const firstLoad =
+            !cloudSettingsInitialized;
+
+
+        // 判断管理员登录状态是否变化
+
+        const accountChanged =
+
+            settingsLastAdminState !== isAdmin;
+
+
+        // ==============================
+        // 比较个人资料是否发生变化
+        // ==============================
+
+        const profileChanged =
+
+            firstLoad ||
+
+            hasCloudDataChanged(
+
+                musicSettings,
+
+                result
+            );
+
+
+        // ==============================
+        // 比较头像是否发生变化
+        // ==============================
+
+        const avatarChanged =
+
+            firstLoad ||
+
+            musicSettings.avatar !== result.avatar;
+
+
+        // ==============================
+        // 比较主题是否发生变化
+        // ==============================
+
+        const themeChanged =
+
+            firstLoad ||
+
+            musicSettings.theme !== result.theme;
+
+
+        // ==============================
+        // 更新网站配置数据
+        // ==============================
 
         musicSettings = result;
+
 
         // ==============================
         // 同步个人资料
         // ==============================
 
-        renderProfile();
+        if (profileChanged || accountChanged) {
 
-        // ==============================
-        // 同步网站头像
-        // ==============================
-
-        displayAvatar(
-            musicSettings.avatar
-        );
-
-        // ==============================
-        // 恢复对应主题配色
-        // ==============================
-
-        restoreMusicTheme();
-
-        // 如果游客主题弹窗正在打开
-        // 同步更新主题选中状态
-
-        if (guestThemeDialog.open) {
-
-            renderGuestThemeOptions();
+            renderProfile();
         }
 
-        console.log(
-            "云端网站配置加载成功 ♡"
-        );
+
+        // ==============================
+        // 仅在头像发生变化时重新显示
+        // ==============================
+
+        if (avatarChanged) {
+
+            displayAvatar(
+
+                musicSettings.avatar
+            );
+        }
+
+
+        // ==============================
+        // 同步头像操作权限
+        // ==============================
+
+        if (accountChanged) {
+
+            updateAvatarPermission();
+        }
+
+
+        // ==============================
+        // 同步网站主题
+        // 保留游客个人主题设置
+        // ==============================
+
+        if (themeChanged || accountChanged) {
+
+            restoreMusicTheme();
+
+
+            // 如果游客主题弹窗正在打开
+            // 同步更新主题选中状态
+
+            if (guestThemeDialog.open) {
+
+                renderGuestThemeOptions();
+            }
+        }
+
+
+        // ==============================
+        // 记录当前加载状态
+        // ==============================
+
+        cloudSettingsInitialized = true;
+
+        settingsLastAdminState = isAdmin;
+
+
+        // 仅在配置发生变化时输出同步提示
+
+        if (
+
+            profileChanged ||
+
+            avatarChanged ||
+
+            themeChanged ||
+
+            accountChanged
+
+        ) {
+
+            console.log(
+
+                "云端网站配置同步成功 ♡"
+            );
+        }
 
     } catch (error) {
 
-        if (version !== settingsLoadVersion) {
+        if (
+
+            version !== settingsLoadVersion ||
+
+            adminAtStart !== isAdmin
+
+        ) {
 
             return;
         }
+
+
+        // 同步失败时保留当前网站配置
+        // 不清空头像、资料及主题
 
         console.error(
 
@@ -12217,7 +12612,6 @@ cloudSettingsObserver.observe(
         subtree: true
     }
 );
-
 // ==============================
 // 40. 多歌手识别与处理
 // ==============================
@@ -12687,3 +13081,316 @@ async function showMusicConfirm(
 
     return result === true;
 }
+
+// ==============================
+// 43. Supabase Realtime 实时自动同步
+// 无需刷新网页
+// ==============================
+
+let musicRealtimeChannel = null;
+
+let musicSyncTimer = null;
+
+let musicSyncRunning = false;
+
+let musicSyncPending = false;
+
+
+// ==============================
+// 安排后台同步任务
+// ==============================
+
+function scheduleMusicSync(delay = 350) {
+
+    musicSyncPending = true;
+
+    clearTimeout(musicSyncTimer);
+
+    musicSyncTimer = setTimeout(() => {
+
+        runMusicRealtimeSync();
+
+    }, delay);
+}
+
+
+// ==============================
+// 执行云端自动同步
+// ==============================
+
+async function runMusicRealtimeSync() {
+
+    // 防止多个同步任务同时执行
+
+    if (musicSyncRunning) return;
+
+    if (!musicSyncPending) return;
+
+
+    // 网络离线时保留当前页面
+
+    if (!navigator.onLine) return;
+
+
+    musicSyncRunning = true;
+
+    musicSyncPending = false;
+
+    const adminAtStart = isAdmin;
+
+    try {
+
+        // ==============================
+        // 游客及管理员均可同步公开数据
+        // ==============================
+
+        const tasks = [
+
+            loadCloudSongs(),
+
+            loadCloudMusicSettings()
+        ];
+
+
+        // ==============================
+        // 仅管理员同步私人数据
+        // ==============================
+
+        if (adminAtStart) {
+
+            tasks.push(
+
+                loadCloudRequests(),
+
+                loadCloudLearningSongs(),
+
+                loadCloudSingingRecords()
+            );
+        }
+
+
+        // 并行读取最新云端数据
+
+        const results =
+            await Promise.allSettled(tasks);
+
+
+        // 检查登录状态是否发生变化
+
+        if (adminAtStart !== isAdmin) {
+
+            musicSyncPending = true;
+
+            return;
+        }
+
+
+        // 检查同步任务异常
+
+        results.forEach(result => {
+
+            if (result.status === "rejected") {
+
+                console.error(
+
+                    "实时同步任务失败：",
+
+                    result.reason
+                );
+            }
+        });
+
+        console.log(
+
+            "云端实时同步任务完成 ♡"
+        );
+
+    } catch (error) {
+
+        console.error(
+
+            "实时同步失败：",
+
+            error
+        );
+
+    } finally {
+
+        musicSyncRunning = false;
+
+
+        // 如果同步期间又有新数据
+        // 自动执行下一轮同步
+
+        if (musicSyncPending) {
+
+            scheduleMusicSync(350);
+        }
+    }
+}
+
+
+// ==============================
+// 建立 Supabase 实时订阅
+// ==============================
+
+function startMusicRealtime() {
+
+    // 防止重复创建实时订阅
+
+    if (musicRealtimeChannel) return;
+
+
+    musicRealtimeChannel = supabaseClient
+
+        .channel("music-room-realtime")
+
+        .on(
+
+            "postgres_changes",
+
+            {
+
+                event: "UPDATE",
+
+                schema: "public",
+
+                table: "music_sync",
+
+                filter: "id=eq.1"
+            },
+
+            payload => {
+
+                console.log(
+
+                    "收到云端更新通知 ♡",
+
+                    payload.new?.version
+                );
+
+
+                // 合并短时间内的多次更新通知
+
+                scheduleMusicSync(350);
+            }
+        )
+
+        .subscribe((status, error) => {
+
+            if (status === "SUBSCRIBED") {
+
+                console.log(
+
+                    "实时同步连接成功 ♡"
+                );
+
+
+                // 首次连接或重新连接后
+                // 自动读取最新数据
+
+                scheduleMusicSync(0);
+
+            } else if (
+
+                status === "CHANNEL_ERROR" ||
+
+                status === "TIMED_OUT" ||
+
+                status === "CLOSED"
+
+            ) {
+
+                console.warn(
+
+                    "实时同步连接状态：",
+
+                    status,
+
+                    error
+                );
+            }
+        });
+}
+
+
+// ==============================
+// 网页首次打开时启动实时同步
+// ==============================
+
+window.addEventListener(
+
+    "DOMContentLoaded",
+
+    startMusicRealtime
+);
+
+
+// ==============================
+// 网络恢复时自动同步
+// ==============================
+
+window.addEventListener("online", () => {
+
+    console.log(
+
+        "网络已恢复，正在同步云端数据 ♡"
+    );
+
+    startMusicRealtime();
+
+    scheduleMusicSync(0);
+});
+
+
+// ==============================
+// 返回网页时自动检查最新数据
+// ==============================
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    () => {
+
+        if (
+
+            document.visibilityState === "visible"
+
+        ) {
+
+            scheduleMusicSync(0);
+        }
+    }
+);
+
+
+// ==============================
+// 浏览器恢复焦点时自动同步
+// ==============================
+
+window.addEventListener("focus", () => {
+
+    scheduleMusicSync(200);
+});
+
+
+// ==============================
+// 定期备用同步
+// 防止移动端休眠或遗漏实时通知
+// ==============================
+
+setInterval(() => {
+
+    if (
+
+        navigator.onLine &&
+
+        document.visibilityState === "visible"
+
+    ) {
+
+        scheduleMusicSync(0);
+    }
+
+}, 60000);
