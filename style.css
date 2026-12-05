@@ -2478,3 +2478,1400 @@ select {
         box-sizing: border-box;
     }
 }
+
+/* ==============================
+   游客与管理员界面权限
+   ============================== */
+
+/* 默认隐藏管理员专属功能 */
+
+body:not(.admin-mode) .admin-only,
+
+body:not(.admin-mode) .navigation,
+
+body:not(.admin-mode) .song-actions,
+
+body:not(.admin-mode) .song-last-sung,
+
+body:not(.admin-mode) #addButton,
+
+body:not(.admin-mode) #randomButton,
+
+body:not(.admin-mode) #favoriteButton,
+
+body:not(.admin-mode) #rankingButton,
+
+body:not(.admin-mode) #historyButton,
+
+body:not(.admin-mode) #forgottenButton,
+
+body:not(.admin-mode) #statisticsButton {
+    display: none !important;
+}
+
+/* 隐藏音乐小屋功能容器 */
+
+body:not(.admin-mode)
+div:has(> #randomButton):has(> #statisticsButton) {
+    display: none !important;
+}
+
+/* 游客歌曲数量卡片 */
+
+body:not(.admin-mode) .stats {
+    grid-template-columns: 1fr;
+}
+
+/* 游客页面居中 */
+
+body:not(.admin-mode) {
+    padding-left: 0;
+    padding-bottom: 0;
+}
+
+body:not(.admin-mode) .app {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 30px;
+}
+
+/* 游客模式歌曲列表 */
+
+body:not(.admin-mode) .song-card {
+    min-height: 70px;
+}
+
+/* 管理员登录入口 */
+
+#homeAdminButton {
+    background: var(--palette-5);
+    color: var(--text-main);
+    border: none;
+    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* ==============================
+   管理员登录弹窗样式
+   ============================== */
+
+#adminLoginDialog {
+    width: calc(100% - 40px);
+    max-width: 420px;
+    box-sizing: border-box;
+    padding: 30px;
+    border: none;
+    border-radius: 26px;
+    background: #ffffff;
+    color: var(--text-main);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.10);
+}
+
+#adminLoginDialog h2 {
+    margin: 0 0 12px;
+    font-size: 23px;
+    color: var(--text-main);
+}
+
+.login-description {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+#adminLoginForm label {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#adminLoginForm input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border: 1px solid var(--palette-3);
+    border-radius: 14px;
+    background: var(--palette-5);
+    color: var(--text-main);
+    font-size: 15px;
+    outline: none;
+}
+
+#adminLoginForm input:focus {
+    border-color: var(--text-main);
+}
+
+.login-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.login-actions button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 14px;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#cancelAdminLogin {
+    background: var(--palette-1);
+}
+
+#confirmAdminLogin {
+    background: var(--palette-2);
+}
+
+.login-actions button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.login-actions button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#adminLoginMessage {
+    font-size: 13px;
+    color: var(--text-main);
+    text-align: center;
+    margin-top: 12px;
+}
+
+#adminLoginMessage:empty {
+    display: none;
+}
+
+#adminLoginDialog::backdrop {
+    background: rgba(30, 40, 55, 0.25);
+    backdrop-filter: blur(6px);
+}
+
+/* ==============================
+   账号管理区域样式
+   ============================== */
+
+.account-settings {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.account-settings h2 {
+    font-size: 20px;
+    color: var(--text-main);
+    margin-bottom: 16px;
+}
+
+/* 账号管理卡片 */
+
+.account-panel {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+/* 身份信息 */
+
+.account-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.account-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--palette-1);
+    color: var(--text-main);
+    border-radius: 16px;
+    font-size: 26px;
+}
+
+#accountStatus {
+    display: block;
+    color: var(--text-main);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+#accountDescription {
+    margin: 6px 0 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* 管理员登录及退出按钮 */
+
+#adminLoginButton,
+#adminLogoutButton {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 14px;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#adminLoginButton {
+    background: var(--palette-1);
+}
+
+#adminLogoutButton {
+    background: var(--palette-2);
+}
+
+#adminLoginButton:hover,
+#adminLogoutButton:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* 确保未使用的按钮正确隐藏 */
+
+#adminLoginButton[hidden],
+#adminLogoutButton[hidden] {
+    display: none !important;
+}
+
+/* 电脑端适配 */
+
+@media (min-width: 1024px) {
+
+    .account-panel {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    #adminLoginButton,
+    #adminLogoutButton {
+        width: auto;
+        min-width: 140px;
+    }
+}
+
+/* ==============================
+   首页右上角功能按钮
+   ============================== */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* 统一按钮尺寸 */
+
+#guestThemeButton,
+#homeAdminButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    min-width: 42px;
+    padding: 0 14px;
+    margin: 0;
+    border: none;
+    border-radius: 14px;
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+/* 主题切换按钮 */
+
+#guestThemeButton {
+    width: 42px;
+    padding: 0;
+    background: var(--palette-1);
+    font-size: 20px;
+}
+
+/* 登录按钮 */
+
+#homeAdminButton {
+    width: auto;
+    background: var(--palette-2);
+}
+
+/* 鼠标悬停效果 */
+
+#guestThemeButton:hover,
+#homeAdminButton:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* 管理员登录后隐藏游客主题按钮 */
+
+body.admin-mode .guest-only {
+    display: none !important;
+}
+
+/* 管理员设置按钮 */
+
+body.admin-mode #homeAdminButton {
+    width: 42px;
+    padding: 0;
+    font-size: 20px;
+}
+
+/* 手机端适配 */
+
+@media (max-width: 600px) {
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    #guestThemeButton,
+    #homeAdminButton {
+        height: 36px;
+        min-width: 36px;
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    #guestThemeButton {
+        width: 36px;
+        font-size: 18px;
+    }
+
+    body.admin-mode #homeAdminButton {
+        width: 36px;
+        font-size: 18px;
+    }
+}
+
+ /* ==============================
+   游客主题弹窗按钮样式优化
+   ============================== */
+
+/* 标题与关闭按钮横向排列 */
+
+#guestThemeDialog .guest-theme-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+#guestThemeDialog .guest-theme-header h2 {
+    margin: 0;
+}
+
+/* 右上角关闭按钮 */
+
+#guestThemeDialog #closeGuestTheme {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 12px;
+    background: var(--palette-1) !important;
+    color: var(--text-main) !important;
+    font-size: 24px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* 恢复网站默认主题按钮 */
+
+#guestThemeDialog #resetGuestTheme {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 14px;
+    background: var(--palette-2) !important;
+    color: var(--text-main) !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+/* 鼠标悬停效果 */
+
+#guestThemeDialog #closeGuestTheme:hover,
+#guestThemeDialog #resetGuestTheme:hover {
+    background: var(--palette-3) !important;
+    transform: translateY(-2px);
+}
+
+/* 底部提示文字 */
+
+#guestThemeDialog .guest-theme-note {
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+    color: var(--text-secondary);
+    margin-top: 20px;
+}
+
+/* ==============================
+   多位原唱歌手输入框
+   ============================== */
+
+.song-artist-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/* 其他歌手输入框容器 */
+
+#extraSongArtists {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#extraSongArtists:empty {
+    display: none;
+}
+
+/* 每一位额外歌手 */
+
+.song-artist-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+/* 歌手输入框 */
+
+#songArtist,
+#extraSongArtists .extra-song-artist {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--palette-3);
+    border-radius: 12px;
+    background: var(--palette-5);
+    color: var(--text-main);
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+/* 输入框选中效果 */
+
+#songArtist:focus,
+#extraSongArtists .extra-song-artist:focus {
+    border-color: var(--text-main);
+}
+
+/* 添加原唱歌手按钮 */
+
+#songDialog #addSongArtistButton {
+    width: 100%;
+    padding: 11px;
+    margin: 0;
+    border: 1px dashed var(--palette-3);
+    border-radius: 12px;
+    background: var(--palette-1);
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#songDialog #addSongArtistButton:hover {
+    background: var(--palette-3);
+}
+
+/* 删除额外歌手按钮 */
+
+#songDialog .remove-artist-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 12px;
+    background: var(--palette-2);
+    color: var(--text-main);
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#songDialog .remove-artist-button:hover {
+    background: var(--palette-4);
+}
+
+/* 手机端适配 */
+
+@media (max-width: 600px) {
+
+    .song-artist-inputs,
+    #extraSongArtists {
+        gap: 8px;
+    }
+
+    #songArtist,
+    #extraSongArtists .extra-song-artist {
+        font-size: 16px;
+        padding: 11px 12px;
+    }
+
+    #songDialog .remove-artist-button {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* ==============================
+   待学歌曲 · 多位原唱歌手
+   ============================== */
+
+/* 额外歌手输入框容器 */
+
+#extraLearnArtists {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+#extraLearnArtists:empty {
+    display: none;
+}
+
+/* 原唱歌手输入框 */
+
+#learnArtist,
+#extraLearnArtists .extra-learn-artist {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--palette-3);
+    border-radius: 12px;
+    background: var(--palette-5);
+    color: var(--text-main);
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+/* 额外歌手输入框自动填充宽度 */
+
+#extraLearnArtists .extra-learn-artist {
+    flex: 1;
+}
+
+/* 输入框选中效果 */
+
+#learnArtist:focus,
+#extraLearnArtists .extra-learn-artist:focus {
+    border-color: var(--text-main);
+}
+
+/* 添加原唱歌手按钮 */
+
+#learnDialog #addLearnArtistButton {
+    width: 100%;
+    padding: 11px;
+    margin: 0;
+    border: 1px dashed var(--palette-3);
+    border-radius: 12px;
+    background: var(--palette-1);
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#learnDialog #addLearnArtistButton:hover {
+    background: var(--palette-3);
+}
+
+/* 删除额外歌手按钮 */
+
+#learnDialog .remove-artist-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 12px;
+    background: var(--palette-2);
+    color: var(--text-main);
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#learnDialog .remove-artist-button:hover {
+    background: var(--palette-4);
+}
+
+/* 手机端适配 */
+
+@media (max-width: 600px) {
+
+    #extraLearnArtists {
+        gap: 8px;
+    }
+
+    #learnArtist,
+    #extraLearnArtists .extra-learn-artist {
+        font-size: 16px;
+        padding: 11px 12px;
+    }
+
+    #learnDialog .remove-artist-button {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* ==============================
+   全局自定义提示弹窗
+   ============================== */
+
+#musicAlertDialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: calc(100% - 48px);
+    max-width: 340px;
+    max-height: 85vh;
+    padding: 30px 26px 26px;
+    border: none;
+    border-radius: 26px;
+    background: #ffffff;
+    color: var(--text-main);
+    text-align: center;
+    box-sizing: border-box;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+}
+
+/* 弹窗背景模糊 */
+
+#musicAlertDialog::backdrop {
+    background: rgba(30, 40, 50, 0.25);
+    backdrop-filter: blur(6px);
+}
+
+/* 圆形提示图标 */
+
+#musicAlertIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--palette-1);
+    color: var(--text-main);
+    font-size: 32px;
+    font-weight: 500;
+}
+
+/* 提示标题 */
+
+#musicAlertTitle {
+    margin: 0 0 12px;
+    color: var(--text-main);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* 提示内容 */
+
+#musicAlertMessage {
+    margin: 0 0 24px;
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#musicAlertMessage:empty {
+    display: none;
+}
+
+/* 确定按钮 */
+
+#musicAlertDialog #musicAlertConfirm {
+    display: block;
+    width: 100%;
+    padding: 13px 18px;
+    margin: 0;
+    border: none;
+    border-radius: 14px;
+    background: var(--palette-2);
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+#musicAlertConfirm:hover {
+    opacity: 0.85;
+}
+
+#musicAlertConfirm:active {
+    transform: scale(0.98);
+}
+
+/* 手机端适配 */
+
+@media (max-width: 600px) {
+
+    #musicAlertDialog {
+        width: calc(100% - 48px);
+        max-width: 320px;
+        padding: 26px 22px;
+        border-radius: 24px;
+    }
+
+    #musicAlertIcon {
+        width: 56px;
+        height: 56px;
+        font-size: 28px;
+    }
+
+    #musicAlertTitle {
+        font-size: 20px;
+    }
+
+    #musicAlertMessage {
+        font-size: 13px;
+    }
+}
+
+/* ============================== */
+/* 全局自定义输入及日期弹窗 */
+/* ============================== */
+
+#musicPromptDialog {
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    margin: 0;
+
+    width: calc(100% - 48px);
+    max-width: 360px;
+
+    max-height: 85vh;
+
+    padding: 30px 26px;
+
+    box-sizing: border-box;
+
+    border: none;
+    border-radius: 26px;
+
+    background: #ffffff;
+
+    color: var(--text-main);
+
+    text-align: center;
+
+    overflow-y: auto;
+
+    box-shadow: 0 16px 60px rgba(0, 0, 0, 0.15);
+}
+
+
+/* 背景遮罩 */
+
+#musicPromptDialog::backdrop {
+
+    background: rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(6px);
+
+    -webkit-backdrop-filter: blur(6px);
+}
+
+
+/* 顶部爱心图标 */
+
+.music-prompt-icon {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    background: var(--palette-1);
+
+    color: var(--text-main);
+
+    font-size: 32px;
+}
+
+
+/* 弹窗标题 */
+
+#musicPromptTitle {
+
+    margin: 0 0 12px;
+
+    font-size: 22px;
+
+    font-weight: 600;
+
+    color: var(--text-main);
+}
+
+
+/* 弹窗说明文字 */
+
+#musicPromptMessage {
+
+    margin: 0 0 20px;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    color: var(--text-main);
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 输入框 */
+
+#musicPromptInput {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 12px 14px;
+
+    margin: 0 0 20px;
+
+    box-sizing: border-box;
+
+    border: 1.5px solid var(--palette-1);
+
+    border-radius: 14px;
+
+    background: var(--palette-5);
+
+    color: var(--text-main);
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+
+#musicPromptInput:focus {
+
+    border-color: var(--palette-2);
+
+    box-shadow: 0 0 0 3px var(--palette-1);
+}
+
+
+/* 日期输入框 */
+
+#musicPromptInput[type="date"] {
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    min-height: 48px;
+
+    text-align: left;
+}
+
+
+/* 底部按钮布局 */
+
+.music-prompt-actions {
+
+    display: flex;
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+
+#musicPromptCancel,
+#musicPromptConfirm {
+
+    flex: 1;
+
+    min-height: 46px;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: var(--text-main);
+
+    cursor: pointer;
+
+    transition: opacity 0.2s;
+}
+
+
+/* 取消按钮 */
+
+#musicPromptCancel {
+
+    background: var(--palette-5);
+}
+
+
+/* 确定按钮 */
+
+#musicPromptConfirm {
+
+    background: var(--palette-2);
+}
+
+
+#musicPromptCancel:hover,
+#musicPromptConfirm:hover {
+
+    opacity: 0.8;
+}
+
+
+/* ============================== */
+/* 手机端适配 */
+/* ============================== */
+
+@media (max-width: 600px) {
+
+    #musicPromptDialog {
+
+        max-width: 320px;
+
+        padding: 24px 22px;
+    }
+
+    .music-prompt-icon {
+
+        width: 56px;
+        height: 56px;
+
+        font-size: 28px;
+    }
+
+    #musicPromptTitle {
+
+        font-size: 20px;
+    }
+
+    #musicPromptMessage {
+
+        font-size: 13px;
+    }
+}
+
+/* ============================== */
+/* 修复自定义弹窗隐藏及定位问题 */
+/* ============================== */
+
+#musicPromptDialog[open] {
+
+    display: block !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    position: fixed !important;
+
+    inset: 0 !important;
+
+    margin: auto !important;
+
+    transform: none !important;
+
+    width: calc(100% - 48px);
+
+    max-width: 360px;
+
+    height: fit-content;
+
+    max-height: 85vh;
+
+    overflow-y: auto;
+}
+
+
+#musicPromptDialog:not([open]) {
+
+    display: none !important;
+}
+
+
+#musicPromptDialog::backdrop {
+
+    background: rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(6px);
+}
+
+/* ==============================
+   演唱历史记录操作按钮
+   适配十套主题
+   ============================== */
+
+.singing-history-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.singing-history-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+
+/* 修改日期及删除按钮通用样式 */
+
+.singing-history-edit,
+.singing-history-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    color: var(--text-main);
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+/* 修改日期按钮 */
+
+.singing-history-edit {
+    background: var(--palette-1);
+}
+
+.singing-history-edit:hover {
+    background: var(--palette-3);
+    transform: translateY(-1px);
+}
+
+
+/* 删除记录及撤销演唱按钮 */
+
+.singing-history-delete {
+    background: var(--palette-2);
+}
+
+.singing-history-delete:hover {
+    background: var(--palette-4);
+    transform: translateY(-1px);
+}
+
+
+/* 点击反馈 */
+
+.singing-history-edit:active,
+.singing-history-delete:active {
+    transform: scale(0.96);
+}
+
+
+/* 操作期间禁用按钮 */
+
+.singing-history-edit:disabled,
+.singing-history-delete:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* 键盘操作焦点 */
+
+.singing-history-edit:focus-visible,
+.singing-history-delete:focus-visible {
+    outline: 2px solid var(--text-main);
+    outline-offset: 3px;
+}
+
+
+/* 游客禁止显示管理员操作按钮 */
+
+body:not(.admin-mode) .singing-history-actions {
+    display: none !important;
+}
+
+
+/* ==============================
+   手机端适配
+   ============================== */
+
+@media (max-width: 600px) {
+
+    .singing-history-card {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .singing-history-info {
+        min-width: 0;
+    }
+
+    .singing-history-actions {
+        gap: 6px;
+        margin-top: 10px;
+    }
+
+    .singing-history-edit,
+    .singing-history-delete {
+        padding: 9px 12px;
+        min-height: 36px;
+        font-size: 12px;
+        border-radius: 10px;
+    }
+
+    .singing-history-source {
+        flex-shrink: 0;
+        font-size: 11px;
+    }
+}
+
+/* ==============================
+   粉丝专用点歌按钮
+   适配十套主题
+   ============================== */
+
+.guest-song-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+
+/* 粉丝点歌按钮 */
+
+.guest-song-request-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+    padding: 10px 18px;
+
+    background: var(--palette-2);
+    color: var(--text-main, #444);
+
+    border: none;
+    border-radius: 14px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+/* 鼠标悬停效果 */
+
+.guest-song-request-button:hover:not(:disabled) {
+    background: var(--palette-3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+/* 点击反馈 */
+
+.guest-song-request-button:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+
+/* 提交期间禁止重复点击 */
+
+.guest-song-request-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* 键盘焦点 */
+
+.guest-song-request-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+
+/* 歌曲名称过长时自动换行 */
+
+.song-card:has(.guest-song-actions) .song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.song-card:has(.guest-song-actions) .song-info h3,
+.song-card:has(.guest-song-actions) .song-info p {
+    overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   手机端适配
+   ============================== */
+
+@media (max-width: 600px) {
+
+    .song-card:has(.guest-song-actions) {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .guest-song-actions {
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+
+    .guest-song-request-button {
+        min-height: 44px;
+        padding: 10px 13px;
+        font-size: 12px;
+        border-radius: 12px;
+    }
+}
+
+
+/* 小屏幕手机适配 */
+
+@media (max-width: 375px) {
+
+    .guest-song-request-button {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .song-card:has(.guest-song-actions) {
+        gap: 8px;
+    }
+}

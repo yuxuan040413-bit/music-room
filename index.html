@@ -13,38 +13,92 @@
 
     <main class="app">
 
-        <!-- 个人头像和歌单名称 -->
-        <header class="header">
-            <div class="avatar">♫</div>
-            <div class="profile">
-               <h1 id="homeMusicTitle">寻钰的音乐手记 ♡</h1>
-                <p>记录每一首歌与每一份陪伴</p>
-            </div>
-            <button class="settings">⚙</button>
-        </header>
+      <!-- 个人头像和歌单名称 -->
 
-        <!-- 数据统计 -->
-        <section class="stats">
-            <div class="stat blue">
-                <strong id="songCount">0</strong>
-                <span>歌曲</span>
-            </div>
+<header class="header">
 
-            <div class="stat pink">
-                <strong id="requestCount">0</strong>
-                <span>点歌</span>
-            </div>
+    <div class="avatar">♫</div>
 
-            <div class="stat blue">
-                <strong id="learnCount">0</strong>
-                <span>待学</span>
-            </div>
+    <div class="profile">
 
-            <div class="stat pink">
-                <strong id="fanCount">0</strong>
-                <span>粉丝</span>
-            </div>
-        </section>
+        <h1 id="homeMusicTitle">
+            寻钰的音乐手记 ♡
+        </h1>
+
+        <p>记录每一首歌与每一份陪伴</p>
+
+    </div>
+
+    <!-- 管理员登录入口 -->
+
+<!-- 首页右上角功能按钮 -->
+
+<div class="header-actions">
+
+    <!-- 游客主题切换 -->
+
+    <button type="button"
+            class="settings guest-only"
+            id="guestThemeButton"
+            title="切换主题配色">
+        🎨
+    </button>
+
+    <!-- 管理员登录入口 -->
+
+    <button type="button"
+            class="settings"
+            id="homeAdminButton"
+            title="管理员登录">
+        登录
+    </button>
+
+</div>
+
+</div>
+</header>
+
+<!-- 数据统计 -->
+
+<section class="stats">
+
+    <!-- 所有人可以查看歌曲数量 -->
+
+    <div class="stat blue">
+
+        <strong id="songCount">0</strong>
+
+        <span>歌曲</span>
+
+    </div>
+
+    <!-- 以下仅管理员可见 -->
+
+    <div class="stat pink admin-only">
+
+        <strong id="requestCount">0</strong>
+
+        <span>点歌</span>
+
+    </div>
+
+    <div class="stat blue admin-only">
+
+        <strong id="learnCount">0</strong>
+
+        <span>待学</span>
+
+    </div>
+
+    <div class="stat pink admin-only">
+
+        <strong id="fanCount">0</strong>
+
+        <span>粉丝</span>
+
+    </div>
+
+</section>
 
         <!-- 搜索栏 -->
         <input
@@ -180,36 +234,88 @@
 </nav>
 
 <!-- 添加与编辑歌曲窗口 -->
+
 <dialog id="songDialog" class="music-dialog">
 
     <form id="songForm">
 
         <div class="dialog-header">
+
             <h2 id="dialogTitle">♫ 添加歌曲</h2>
+
             <button type="button"
                     class="close-button"
-                    id="closeSongDialog">×</button>
+                    id="closeSongDialog">
+                ×
+            </button>
+
         </div>
+
 
         <p class="dialog-description">
             将喜欢的歌曲收入你的音乐手记
         </p>
 
+
+        <!-- 歌曲名称：仅手动输入 -->
+
         <label for="songName">歌曲名称</label>
-        <input id="songName"
+
+        <input type="text"
+               id="songName"
                placeholder="请输入歌名"
+               autocomplete="off"
                required>
+
+
+        <!-- 原唱歌手：支持输入及下拉选择 -->
 
         <label for="songArtist">原唱歌手</label>
-        <input id="songArtist"
-               placeholder="请输入歌手"
-               required>
+
+        <div class="song-artist-inputs">
+
+            <!-- 第一位原唱歌手 -->
+
+            <input type="text"
+                   id="songArtist"
+                   placeholder="输入或选择原唱歌手"
+                   list="songArtistNames"
+                   autocomplete="off"
+                   required>
+
+
+            <!-- 已有歌手下拉名单 -->
+
+            <datalist id="songArtistNames"></datalist>
+
+
+            <!-- 其他原唱歌手 -->
+
+            <div id="extraSongArtists"></div>
+
+
+            <!-- 添加更多原唱歌手 -->
+
+            <button type="button"
+                    id="addSongArtistButton">
+                ＋ 添加原唱歌手
+            </button>
+
+        </div>
+
+
+        <!-- 歌曲风格 -->
 
         <label>歌曲风格</label>
+
         <div id="styleOptions"
              class="style-options"></div>
 
+
+        <!-- 底部操作按钮 -->
+
         <div class="dialog-actions">
+
             <button type="button"
                     class="cancel-button"
                     id="cancelSongDialog">
@@ -220,6 +326,7 @@
                     class="save-button">
                 保存歌曲
             </button>
+
         </div>
 
     </form>
@@ -264,34 +371,44 @@
 
 </section>
 <!-- 新增点歌窗口 -->
+
 <dialog id="requestDialog" class="music-dialog">
 
-    <form id="requestForm">
+    <form id="requestForm" autocomplete="off">
 
         <div class="dialog-header">
             <h2>♫ 新增点歌</h2>
         </div>
 
         <label for="requestSong">选择歌曲</label>
+
         <select id="requestSong" required></select>
 
         <label for="fanName">粉丝昵称</label>
+
         <input id="fanName"
+               type="text"
                placeholder="请输入粉丝昵称"
                list="fanNames"
+               autocomplete="off"
                required>
 
         <datalist id="fanNames"></datalist>
 
         <label for="requestDate">点歌日期</label>
+
         <input id="requestDate"
                type="date"
                required>
 
         <label for="requestStatus">演唱状态</label>
+
         <select id="requestStatus">
+
             <option value="pending">待演唱</option>
+
             <option value="sung">已演唱</option>
+
         </select>
 
         <div class="dialog-actions">
@@ -312,21 +429,28 @@
     </form>
 
 </dialog>
+
+
 <!-- 粉丝专属档案页面 -->
+
 <section id="fanPage" class="app" hidden>
 
     <h2>♡ 粉丝专属档案</h2>
 
     <input id="fanSearch"
            class="search"
-           placeholder="搜索粉丝昵称">
+           placeholder="搜索粉丝昵称"
+           autocomplete="off">
 
     <div id="fanList"></div>
 
     <div id="fanDetail" hidden></div>
 
 </section>
+
+
 <!-- 待学歌曲页面 -->
+
 <section id="learnPage" class="app" hidden>
 
     <div class="section-title">
@@ -361,7 +485,8 @@
 
     <input id="learnSearch"
            class="search"
-           placeholder="搜索歌名、歌手、推荐粉丝...">
+           placeholder="搜索歌名、歌手、推荐粉丝..."
+           autocomplete="off">
 
     <div class="categories" id="learnCategories">
 
@@ -383,68 +508,154 @@
     <div id="learnList"></div>
 
 </section>
+
+
 <!-- 添加待学歌曲弹窗 -->
+
 <dialog id="learnDialog" class="music-dialog">
 
-    <form id="learnForm">
+    <form id="learnForm" autocomplete="off">
 
         <div class="dialog-header">
-            <h2 id="learnDialogTitle">☆ 添加待学歌</h2>
+
+            <h2 id="learnDialogTitle">
+                ☆ 添加待学歌
+            </h2>
+
         </div>
+
+
+        <!-- 歌曲名称 -->
 
         <label for="learnName">歌曲名称</label>
+
         <input id="learnName"
+               type="text"
                placeholder="请输入歌名"
+               autocomplete="off"
                required>
 
+        <!-- 多位原唱歌手 -->
+
         <label for="learnArtist">原唱歌手</label>
-        <input id="learnArtist"
-       placeholder="输入或选择歌手"
-       list="artistNames"
-       autocomplete="off"
-       required>
 
-<datalist id="artistNames"></datalist>
+        <div class="song-artist-inputs">
 
-        <label for="learnSource">歌曲来源</label>
-        <select id="learnSource">
-            <option value="fan">粉丝让学</option>
-            <option value="self">自己想学</option>
-        </select>
+            <!-- 第一位原唱歌手 -->
 
-        <div id="learnFanGroup">
+            <input type="text"
+                   id="learnArtist"
+                   placeholder="输入或选择歌手"
+                   list="artistNames"
+                   autocomplete="off"
+                   required>
 
-            <label for="learnFan">推荐粉丝</label>
-            <input id="learnFan"
-                   placeholder="请输入粉丝昵称"
-                   list="fanNames">
+
+            <!-- 其他原唱歌手 -->
+
+            <div id="extraLearnArtists"></div>
+
+
+            <!-- 添加更多原唱歌手 -->
+
+            <button type="button"
+                    id="addLearnArtistButton">
+                ＋ 添加原唱歌手
+            </button>
 
         </div>
 
+
+        <!-- 歌手自动补全列表 -->
+
+        <datalist id="artistNames"></datalist>
+
+
+        <!-- 歌曲来源 -->
+
+        <label for="learnSource">歌曲来源</label>
+
+        <select id="learnSource">
+
+            <option value="fan">
+                粉丝让学
+            </option>
+
+            <option value="self">
+                自己想学
+            </option>
+
+        </select>
+
+
+       <!-- 推荐粉丝 -->
+
+<div id="learnFanGroup">
+
+    <label for="learnFan">推荐粉丝</label>
+
+    <input id="learnFan"
+           type="text"
+           placeholder="输入或选择粉丝昵称"
+           list="fanNames"
+           autocomplete="off">
+
+</div>
+
+
+        <!-- 添加日期 -->
+
         <label for="learnDate">添加日期</label>
+
         <input id="learnDate"
                type="date"
                required>
 
+
+        <!-- 学习进度 -->
+
         <label for="learnStatus">学习进度</label>
+
         <select id="learnStatus">
-            <option value="pending">待学习</option>
-            <option value="learning">学习中</option>
-            <option value="completed">已学会</option>
+
+            <option value="pending">
+                待学习
+            </option>
+
+            <option value="learning">
+                学习中
+            </option>
+
+            <option value="completed">
+                已学会
+            </option>
+
         </select>
-<div id="learnCompletedDateGroup" hidden>
 
-    <label for="learnCompletedDate">
-        学会日期
-    </label>
 
-    <input id="learnCompletedDate"
-           type="date">
+        <!-- 学会日期 -->
 
-</div>
+        <div id="learnCompletedDateGroup" hidden>
+
+            <label for="learnCompletedDate">
+                学会日期
+            </label>
+
+            <input id="learnCompletedDate"
+                   type="date">
+
+        </div>
+
+
+        <!-- 备注 -->
+
         <label for="learnNote">备注</label>
+
         <input id="learnNote"
                placeholder="选填">
+
+
+        <!-- 底部操作按钮 -->
 
         <div class="dialog-actions">
 
@@ -512,6 +723,48 @@
         </div>
 
     </section>
+    <!-- 管理员账号管理 -->
+
+<div class="account-settings">
+
+    <h2>♡ 账号管理</h2>
+
+    <div class="account-panel">
+
+        <div class="account-info">
+
+            <div class="account-icon">
+                ♙
+            </div>
+
+            <div>
+
+                <strong id="accountStatus">
+                    访客模式
+                </strong>
+
+                <p id="accountDescription">
+                    当前仅可浏览公开歌单
+                </p>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                id="adminLoginButton">
+            管理员登录
+        </button>
+
+        <button type="button"
+                id="adminLogoutButton"
+                hidden>
+            退出登录
+        </button>
+
+    </div>
+
+</div>
 <!-- 主题配色设置 -->
 
 <div class="theme-settings">
@@ -612,7 +865,7 @@
 
         </button>
 
-        <!-- 本地数据状态 -->
+        <!-- 云端数据状态 -->
 
         <button type="button"
                 class="data-action"
@@ -865,7 +1118,181 @@
     <div id="singingHistory"></div>
 
 </section>
-    <script src="script.js"></script>
+<!-- 管理员登录弹窗 -->
+
+<dialog id="adminLoginDialog" class="music-dialog">
+
+    <form id="adminLoginForm">
+
+        <h2>♡ 管理员登录</h2>
+
+        <p class="login-description">
+            欢迎回到你的音乐手记
+        </p>
+
+        <label>账户</label>
+
+        <input type="email"
+       id="adminEmail"
+       placeholder="请输入账户"
+       autocomplete="username"
+       required>
+
+        <label for="adminPassword">密码</label>
+
+        <input type="password"
+               id="adminPassword"
+               placeholder="请输入密码"
+               autocomplete="current-password"
+               required>
+
+        <p id="adminLoginMessage"></p>
+
+        <div class="login-actions">
+
+            <button type="button"
+                    id="cancelAdminLogin">
+                取消
+            </button>
+
+            <button type="submit"
+                    id="confirmAdminLogin">
+                登录
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+<!-- ==============================
+     游客主题配色弹窗
+     ============================== -->
+
+<dialog id="guestThemeDialog" class="music-dialog">
+
+    <div class="guest-theme-header">
+
+        <h2>♡ 主题配色</h2>
+
+        <button type="button"
+                id="closeGuestTheme"
+                aria-label="关闭">
+            ×
+        </button>
+
+    </div>
+
+    <p class="guest-theme-description">
+        选择属于你的音乐手记配色 ♡
+    </p>
+
+    <!-- 自动加载原有十套主题 -->
+
+    <div id="guestThemeOptions"></div>
+
+    <p class="guest-theme-note">
+        主题选择仅影响当前浏览器，
+        不会改变其他人的配色。
+    </p>
+
+    <button type="button"
+            id="resetGuestTheme">
+        恢复网站默认主题
+    </button>
+
+</dialog>
+<!-- ==============================
+     全局自定义提示弹窗
+     ============================== -->
+
+<dialog id="musicAlertDialog"
+        class="music-alert-dialog">
+
+    <div id="musicAlertIcon"
+         class="music-alert-icon">
+        ✓
+    </div>
+
+    <h2 id="musicAlertTitle">
+        保存成功 ♡
+    </h2>
+
+    <p id="musicAlertMessage"></p>
+
+    <button type="button"
+            id="musicAlertConfirm">
+        确定
+    </button>
+
+</dialog>
+
+
+<!-- ==============================
+     全局自定义输入及确认弹窗
+     ============================== -->
+
+<dialog id="musicPromptDialog"
+        class="music-prompt-dialog">
+
+    <div class="music-prompt-icon">
+        ♡
+    </div>
+
+    <h2 id="musicPromptTitle">
+        音乐手记 ♡
+    </h2>
+
+    <p id="musicPromptMessage"></p>
+
+    <form id="musicPromptForm">
+
+        <input
+            type="text"
+            id="musicPromptInput"
+            placeholder="请输入内容"
+            autocomplete="off"
+            required
+        >
+
+        <div class="music-prompt-actions">
+
+            <button
+                type="button"
+                id="musicPromptCancel"
+            >
+                取消
+            </button>
+
+            <button
+                type="submit"
+                id="musicPromptConfirm"
+            >
+                确定
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- ==============================
+     Supabase 云端数据库 SDK
+     ============================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<!-- 数据库连接配置 -->
+
+<script src="supabase-config.js"></script>
+
+
+<!-- 音乐手记主要功能 -->
+
+<script src="script.js"></script>
 
 </body>
 </html>
